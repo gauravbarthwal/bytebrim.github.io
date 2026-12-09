@@ -2,24 +2,284 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ByteBrim</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background: #f8f9fa;
-    }
-    h1 {
-      color: #2d2d2d;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ByteBrim — Home of QuizTide, AI Quiz Generator from PDFs &amp; Study Docs</title>
+  <meta name="description" content="ByteBrim builds practical, privacy-focused web tools. Try QuizTide to turn PDFs and study notes into customizable interactive quizzes in seconds." />
+  <link rel="canonical" href="https://bytebrim.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ByteBrim — Home of QuizTide AI Quiz Generator" />
+  <meta property="og:description" content="Turn your PDFs and study material into interactive practice quizzes with QuizTide by ByteBrim." />
+  <meta property="og:url" content="https://bytebrim.com/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "ByteBrim",
+        "url": "https://bytebrim.com/",
+        "email": "support@bytebrim.com"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "QuizTide",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "https://quizetide.bytebrim.com",
+        "creator": {
+          "@type": "Organization",
+          "name": "ByteBrim"
+        },
+        "description": "AI-powered quiz generator that transforms PDFs and study documents into customizable practice quizzes with instant feedback."
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <h1>Welcome to ByteBrim 🚀</h1>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>ByteBrim</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Built by ByteBrim</span>
+          <h1>Practical, privacy-first tools built for faster learning.</h1>
+          <p class="lead">
+            ByteBrim is an independent software studio focused on lightweight, useful web applications.
+            Our flagship product, <strong>QuizTide</strong>, turns your PDFs and study documents into interactive, customizable quizzes in seconds.
+          </p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">Launch QuizTide &rarr;</a>
+            <a class="btn btn-secondary" href="#how-it-works">See How It Works</a>
+          </div>
+          <p class="hero-note">Works right in your browser &bull; Privacy-first processing &bull; Built for students, educators, and self-learners</p>
+        </div>
+
+        <aside class="product-card" aria-label="QuizTide product summary">
+          <span class="product-badge">Featured Product</span>
+          <h2>QuizTide</h2>
+          <p>
+            Upload study PDFs, lecture notes, or handouts and generate tailored practice quizzes to test your understanding before exam day.
+          </p>
+          <ul class="check-list">
+            <li>AI-generated questions directly from your uploaded documents</li>
+            <li>Configurable question count, difficulty, and quiz settings</li>
+            <li>Instant answer checking and review feedback</li>
+            <li>Privacy-conscious workflow with local browser storage</li>
+          </ul>
+          <a class="btn btn-primary" style="width: 100%;" href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">Open QuizTide Web App</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about-quiztide">
+      <div class="container">
+        <div class="section-header">
+          <h2>What is QuizTide?</h2>
+          <p>
+            Reading through long PDFs and slide decks passively makes it hard to know what you actually remember.
+            QuizTide helps you shift from passive reading to active recall by converting your own study files into structured questionnaires.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Built for Active Recall</h3>
+            <p>
+              Instead of re-reading pages of notes, QuizTide extracts key concepts from your material and turns them into focused questions that strengthen memory retention.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Customizable Questionnaires</h3>
+            <p>
+              Tailor each session to your study goals—choose how many questions to generate, adjust quiz settings, and focus on the sections that matter most.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Privacy-Focused Design</h3>
+            <p>
+              Your study materials are processed solely to generate your quiz, and your session preferences stay in your browser rather than being sold to third parties.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>How QuizTide Works</h2>
+          <p>Go from raw study material to an interactive practice test in three simple steps.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">1</span>
+            <h3>Upload Your Study Files</h3>
+            <p>
+              Select your PDF or supported study document in QuizTide. Combine notes, chapters, or handouts depending on what you want to review.
+            </p>
+          </article>
+          <article class="card">
+            <span class="step-num">2</span>
+            <h3>Configure Your Quiz</h3>
+            <p>
+              Set your preferred number of questions and quiz options so the generated questionnaire matches your time limit and study depth.
+            </p>
+          </article>
+          <article class="card">
+            <span class="step-num">3</span>
+            <h3>Practice &amp; Review</h3>
+            <p>
+              Answer questions interactively, check your score right away, and review explanations to quickly close gaps in your understanding.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Key Features &amp; Quiz Configuration</h2>
+          <p>Everything you need to turn static study documents into effective self-assessments.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Flexible Question Generation</h3>
+            <p>
+              Generate quick warm-up sets or longer exam-style questionnaires depending on your document length and study schedule.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Document-Grounded Accuracy</h3>
+            <p>
+              Questions are derived from the text inside your uploaded files so your practice stays aligned with your exact syllabus or textbook.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Browser-First Experience</h3>
+            <p>
+              No heavy software downloads required. Launch QuizTide directly on desktop or mobile and keep your quiz state convenient in your browser.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Ideal for Students &amp; Educators</h3>
+            <p>
+              Whether you are preparing for university exams, certifications, or drafting classroom review questions, QuizTide saves hours of manual prep.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq-preview">
+      <div class="container">
+        <div class="section-header">
+          <h2>Common Questions</h2>
+          <p>Quick answers about file uploads, question limits, and how QuizTide protects your privacy.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What happens to my uploaded PDFs and is my data private?</summary>
+            <div class="faq-answer">
+              <p>
+                Your uploaded files are processed only to extract text and generate your quiz questions. ByteBrim does not sell your documents or personal information. Session data and preferences are stored locally in your browser via <code>localStorage</code> where applicable. Read our full <a href="/privacy/">Privacy Policy</a> for details.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What file types, file sizes, and number of files are supported?</summary>
+            <div class="faq-answer">
+              <p>
+                QuizTide is designed primarily around PDF study documents and supported text/document formats. Exact per-upload file count and file size limits are clearly displayed right inside the QuizTide uploader so you always know what fits in a single quiz session.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How many questions can I generate per quiz?</summary>
+            <div class="faq-answer">
+              <p>
+                You can configure the number of questions before generating your quiz—from short revision sets to longer practice questionnaires, scaled to the length and richness of your uploaded material.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <p style="margin-top: 1.4rem;">
+          <a class="btn btn-secondary" href="/faq/">Read All FAQs &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to turn your notes into a practice quiz?</h2>
+            <p>Launch QuizTide now and start testing your knowledge directly from your PDFs.</p>
+          </div>
+          <a class="btn btn-primary" href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">Launch QuizTide &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>ByteBrim</span>
+          </a>
+          <p>
+            Building focused, privacy-conscious web tools for students, learners, and everyday productivity.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Product &amp; Resources</h3>
+          <ul class="footer-links">
+            <li><a href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
+            <li><a href="/faq/">Frequently Asked Questions</a></li>
+            <li><a href="/contact/">Contact &amp; Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Contact</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="mailto:support@bytebrim.com">support@bytebrim.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ByteBrim. All rights reserved.</span>
+        <span>Support: <a href="mailto:support@bytebrim.com">support@bytebrim.com</a></span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
