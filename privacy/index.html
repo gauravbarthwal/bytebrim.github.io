@@ -52,17 +52,17 @@
 
           <h2>3. AI PDF &amp; Document Processing</h2>
           <p>
-            When you upload a PDF or supported document to QuizTide, the extracted text is transmitted securely to generate your requested quiz questions using AI processing services.
+            QuizTide is designed to be local-first. PDF parsing and text extraction happen directly in your browser on your device (using PDF.js), so your raw PDF file is never uploaded to or stored on ByteBrim's servers.
           </p>
           <ul>
-            <li>Your uploaded content is used solely to fulfill your quiz generation request.</li>
-            <li>We do not sell your uploaded documents or personal information to third parties.</li>
+            <li>Only the extracted text from your selected page range is transmitted securely over HTTPS through our Cloudflare Worker API to Google's Gemini AI solely to generate your quiz questions.</li>
+            <li>ByteBrim does not store your PDFs or generated quizzes in a server database and never sells your data to third parties.</li>
             <li>Please do not upload sensitive, confidential, legal, medical, or personally identifiable records to QuizTide.</li>
           </ul>
 
           <h2>4. Browser Local Storage (<code>localStorage</code>)</h2>
           <p>
-            QuizTide may use your browser's built-in <code>localStorage</code> to save your quiz preferences, settings, or active session progress directly on your own device. This data remains in your browser and can be cleared at any time through your browser settings.
+            QuizTide uses your browser's built-in <code>localStorage</code> to save your local quiz library (up to 25 quizzes), attempt history (up to 50 attempts), and preferences directly on your own device. This data remains in your browser and can be deleted inside the app or cleared anytime through your browser settings.
           </p>
 
           <h2>5. Google AdSense &amp; Third-Party Cookies</h2>

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAQ — QuizTide &amp; ByteBrim</title>
-  <meta name="description" content="Frequently asked questions about QuizTide by ByteBrim: supported file types, file size limits, max number of files, question generation, privacy, and pricing." />
+  <meta name="description" content="Frequently asked questions about QuizTide by ByteBrim: PDF size and page limits (20 MB, 100 pages), local-first privacy with PDF.js, 5–20 question quizzes, Practice vs. Exam Mode, and free access." />
   <link rel="canonical" href="https://bytebrim.com/faq/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="FAQ — QuizTide &amp; ByteBrim" />
-  <meta property="og:description" content="Answers to common questions about QuizTide file limits, supported formats, privacy, question counts, and quiz settings." />
+  <meta property="og:description" content="Answers to common questions about QuizTide file limits, supported formats, local-first privacy, question counts, quiz modes, and free usage." />
   <meta property="og:url" content="https://bytebrim.com/faq/" />
   <link rel="stylesheet" href="/assets/styles.css" />
   <script type="application/ld+json">
@@ -21,31 +21,39 @@
         "name": "What is the maximum number of files I can upload at once?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "QuizTide lets you upload study documents per quiz generation session within the file-count limit shown directly in the uploader at quizetide.bytebrim.com. For best question quality and focus, we recommend grouping closely related notes or chapters in each session."
+          "text": "QuizTide processes 1 PDF file per quiz generation session. Once your quiz is generated, you can upload another PDF and build a separate quiz—QuizTide saves up to 25 quizzes and 50 quiz attempts in your browser's local library so you can revisit them anytime."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the maximum file size supported?",
+        "name": "What is the maximum file size and page limit supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Each uploaded file must fit within the active file-size cap displayed inside the QuizTide upload interface. If you have a very large textbook PDF, splitting it into individual chapters produces faster processing and more targeted quiz questions."
+          "text": "Each PDF can be up to 20 MB and 100 pages long. You don't have to quiz the entire file at once—QuizTide includes a Start Page to End Page selector so you can focus on a single chapter or section. Extracted text is capped at 180,000 characters per quiz (up to 25,000 characters per page); if a large textbook exceeds that, simply narrow your page range."
         }
       },
       {
         "@type": "Question",
-        "name": "What file types are supported by QuizTide?",
+        "name": "What file types are supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "QuizTide is built primarily for PDF documents with selectable text, along with other supported document formats indicated in the uploader. Scanned image-only PDFs may contain less extractable text than standard digital PDFs."
+          "text": "QuizTide currently supports PDF documents (.pdf) containing selectable text (at least 50 characters of extractable text). Standard digital PDFs—such as lecture slides, research papers, study guides, and digital textbooks—work best. Image-only scanned PDFs without embedded text are not currently supported, and additional formats like DOCX are planned for future updates."
         }
       },
       {
         "@type": "Question",
-        "name": "How does QuizTide protect my privacy, and what happens to my uploaded PDFs?",
+        "name": "How does QuizTide protect my privacy? What happens to my uploaded PDF?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Uploaded PDFs are processed solely to extract text and generate your quiz questions. ByteBrim does not sell your files or personal data. Session preferences and quiz state may be saved locally in your browser using localStorage so you remain in control and can clear them anytime."
+          "text": "QuizTide is designed to be local-first. PDF parsing and text extraction happen directly on your device in the browser using PDF.js, so your raw PDF file is never uploaded to or stored on ByteBrim's servers. Only the extracted text from your chosen page range is transmitted securely over HTTPS to our Cloudflare Worker API and processed by Google's Gemini AI to generate your questions. ByteBrim does not store your PDFs or quizzes in a server database and never sells your data. Your generated quizzes (up to 25) and attempt history (up to 50) are stored locally in your browser's localStorage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I upload confidential or sensitive personal documents?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "QuizTide is built for educational notes, textbooks, research papers, and study material. As a best practice with any AI-powered web tool, avoid uploading private legal, medical, financial, or confidential personal records."
         }
       },
       {
@@ -53,15 +61,23 @@
         "name": "How many questions can I generate per quiz?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can choose the number of questions in QuizTide's configuration panel before generating your quiz. Available question counts range from short quick-review sets to longer practice questionnaires, depending on the length and detail of your uploaded document."
+          "text": "You can choose 5, 10, 15, or 20 questions per quiz in the configuration panel before generating. For short notes, 5–10 questions work well; for full chapters or research papers, 15–20 questions give deeper coverage."
         }
       },
       {
         "@type": "Question",
-        "name": "What quiz configuration options are available?",
+        "name": "What configuration options are available for questionnaires?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "QuizTide lets you customize key quiz parameters such as the number of questions and study preferences before generating your questionnaire, making it easy to adapt each session for quick revision or deeper exam preparation."
+          "text": "Before generating each quiz, you can customize: Page range (pick any Start Page and End Page within your PDF), Question count (5, 10, 15, or 20 questions), Difficulty level (Easy, Medium, or Hard), Question types (mix and match Multiple Choice Single Answer, Multi-Select Multiple Correct Answers, and True / False), and Quiz mode (Practice Mode or Exam Mode)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Practice Mode and Exam Mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Practice Mode gives you instant feedback after every question, showing whether you were right, a detailed explanation, and the exact source page number from your PDF. Exam Mode simulates a real test—you answer all questions first without hints, then submit to see your final score, full answer breakdown, explanations, and source page references."
         }
       },
       {
@@ -69,7 +85,23 @@
         "name": "Is QuizTide free or paid?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "QuizTide is free to use on the web at quizetide.bytebrim.com. To help cover hosting and AI processing costs, ByteBrim may display ads or introduce optional premium features in the future, which will always be clearly disclosed."
+          "text": "QuizTide is free to use at quizetide.bytebrim.com. To keep the service free and fair for everyone, generation is rate-limited to 10 requests per minute. To cover hosting and AI costs, ByteBrim may display non-intrusive ads and may introduce an optional ad-free Pro tier in the future."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to create an account to use QuizTide?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No account or sign-up is required. You can open QuizTide, upload a PDF, and start practicing immediately. Your quiz library and attempt scores are saved automatically in your browser's localStorage on that device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Still have a question or found a bug?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Email us anytime at support@bytebrim.com or visit our Contact page at https://bytebrim.com/contact/."
         }
       }
     ]
@@ -98,7 +130,7 @@
       <div class="container">
         <h1>Frequently Asked Questions</h1>
         <p class="lead">
-          Everything you need to know about uploading files, generating quizzes, configuring questionnaires, and how ByteBrim &amp; QuizTide handle your privacy.
+          Everything you need to know about PDF limits, local-first privacy, question counts, Practice vs. Exam Mode, and how QuizTide works.
         </p>
       </div>
     </section>
@@ -108,25 +140,22 @@
         <h2 class="faq-category">Files, Formats &amp; Upload Limits</h2>
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>1. What is the maximum number of files I can upload?</summary>
+            <summary>1. What is the maximum number of files I can upload at once?</summary>
             <div class="faq-answer">
               <p>
-                QuizTide supports uploading files per quiz session up to the maximum file count shown directly in the uploader at <a href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">quizetide.bytebrim.com</a>.
-              </p>
-              <p>
-                For the most relevant and accurate questions, we recommend uploading closely related lecture notes or a single topic per quiz rather than mixing unrelated subjects.
+                QuizTide processes <strong>1 PDF file per quiz generation session</strong>. Once your quiz is generated, you can upload another PDF and build a separate quiz—QuizTide saves up to <strong>25 quizzes</strong> and <strong>50 quiz attempts</strong> in your browser's local library so you can revisit them anytime.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>2. What is the maximum file size supported?</summary>
+            <summary>2. What is the maximum file size and page limit supported?</summary>
             <div class="faq-answer">
               <p>
-                Each file must stay within the current file-size limit displayed inside the QuizTide upload area. Keeping files concise ensures fast text extraction and reliable AI quiz generation.
+                Each PDF can be up to <strong>20 MB</strong> and <strong>100 pages</strong> long. You don't have to quiz the entire file at once—QuizTide includes a <strong>Start Page to End Page</strong> selector so you can focus on a single chapter or section.
               </p>
               <p>
-                If you are studying from a large multi-chapter textbook PDF, splitting it into individual chapters before uploading will give you faster results and better question coverage per chapter.
+                Extracted text is capped at <strong>180,000 characters per quiz</strong> (up to <strong>25,000 characters per page</strong>); if a large textbook exceeds that, simply narrow your page range.
               </p>
             </div>
           </details>
@@ -135,10 +164,10 @@
             <summary>3. What file types are supported?</summary>
             <div class="faq-answer">
               <p>
-                QuizTide is primarily built for <strong>PDF documents</strong> containing selectable text, along with any additional document formats listed in the QuizTide uploader.
+                QuizTide currently supports <strong>PDF documents (<code>.pdf</code>)</strong> containing selectable text (at least <strong>50 characters</strong> of extractable text). Standard digital PDFs—such as lecture slides, research papers, study guides, and digital textbooks—work best.
               </p>
               <p>
-                Tip: Standard digital PDFs (such as exported slides, study guides, and typed notes) work best. Image-only scanned PDFs without embedded text may produce fewer or less accurate questions.
+                Image-only scanned PDFs without embedded text are not currently supported, and additional formats like DOCX are planned for future updates.
               </p>
             </div>
           </details>
@@ -147,28 +176,26 @@
         <h2 class="faq-category">Privacy &amp; Data Security</h2>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>4. How does QuizTide protect my privacy? Are my files or personal data stored?</summary>
+            <summary>4. How does QuizTide protect my privacy? What happens to my uploaded PDF?</summary>
             <div class="faq-answer">
+              <p>QuizTide is designed to be <strong>local-first</strong>:</p>
               <p>
-                We designed QuizTide with a privacy-first mindset:
+                <strong>Your PDF never leaves your browser:</strong> PDF parsing and text extraction happen directly on your device in the browser (using <strong>PDF.js</strong>). Your raw PDF file is never uploaded to or stored on ByteBrim's servers.
               </p>
               <p>
-                <strong>What happens to your PDF:</strong> When you upload a document, its text is processed solely to generate your quiz questions. ByteBrim does not sell your documents or share your study files for marketing.
+                <strong>Only selected text is sent for AI generation:</strong> Only the extracted text from your chosen page range is transmitted securely over HTTPS to our Cloudflare Worker API and processed by Google's Gemini AI to generate your questions. ByteBrim does not store your PDFs or quizzes in a server database and never sells your data.
               </p>
               <p>
-                <strong>Local browser storage:</strong> QuizTide uses your browser's <code>localStorage</code> to save convenient session data and preferences directly on your own device. You can clear this data at any time through your browser settings.
-              </p>
-              <p>
-                For complete details—including AI processing and advertising cookies—please review our <a href="/privacy/">Privacy Policy</a>.
+                <strong>Local browser library:</strong> Your generated quizzes (up to 25) and attempt history (up to 50) are stored locally in your browser's <code>localStorage</code>. You can delete any quiz inside the app or clear your browser data at any time. For details on AI processing and advertising cookies, see our <a href="/privacy/">Privacy Policy</a>.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Should I upload confidential or sensitive personal documents?</summary>
+            <summary>5. Should I upload confidential or sensitive personal documents?</summary>
             <div class="faq-answer">
               <p>
-                QuizTide is intended for educational notes, textbooks, and study material. As a best practice with any online AI tool, please avoid uploading private legal, medical, financial, or confidential personal records.
+                QuizTide is built for educational notes, textbooks, research papers, and study material. As a best practice with any AI-powered web tool, avoid uploading private legal, medical, financial, or confidential personal records.
               </p>
             </div>
           </details>
@@ -177,22 +204,34 @@
         <h2 class="faq-category">Quiz Generation &amp; Configuration</h2>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>5. How many questions can I generate?</summary>
+            <summary>6. How many questions can I generate per quiz?</summary>
             <div class="faq-answer">
               <p>
-                You can select the number of questions you want inside QuizTide's configuration panel before generating your quiz—whether you want a quick warm-up set or a fuller practice questionnaire.
-              </p>
-              <p>
-                The ideal question count also depends on the length and richness of your uploaded file: longer, information-dense documents naturally support larger questionnaires without repeating concepts.
+                You can choose <strong>5, 10, 15, or 20 questions</strong> per quiz in the configuration panel before generating. For short notes, 5–10 questions work well; for full chapters or research papers, 15–20 questions give deeper coverage.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>What configuration options are available for questionnaires?</summary>
+            <summary>7. What configuration options are available for questionnaires?</summary>
+            <div class="faq-answer">
+              <p>Before generating each quiz, you can customize:</p>
+              <p><strong>Page range:</strong> Pick any Start Page and End Page within your PDF.</p>
+              <p><strong>Question count:</strong> 5, 10, 15, or 20 questions.</p>
+              <p><strong>Difficulty level:</strong> Easy, Medium, or Hard.</p>
+              <p><strong>Question types (mix &amp; match):</strong> Multiple Choice (Single Answer), Multi-Select (Multiple Correct Answers), and True / False.</p>
+              <p><strong>Quiz mode:</strong> Practice Mode or Exam Mode.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>8. What is the difference between Practice Mode and Exam Mode?</summary>
             <div class="faq-answer">
               <p>
-                Before generating a quiz, you can adjust settings such as question count and quiz preferences directly in the QuizTide interface so each practice test matches your study goal and available time.
+                <strong>Practice Mode</strong> gives you instant feedback after every question, showing whether you were right, a detailed explanation, and the exact source page number from your PDF.
+              </p>
+              <p>
+                <strong>Exam Mode</strong> simulates a real test—you answer all questions first without hints, then submit to see your final score, full answer breakdown, explanations, and source page references.
               </p>
             </div>
           </details>
@@ -201,28 +240,28 @@
         <h2 class="faq-category">Pricing, Accounts &amp; Support</h2>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>Is QuizTide free or paid?</summary>
+            <summary>9. Is QuizTide free or paid?</summary>
             <div class="faq-answer">
               <p>
-                QuizTide is available to use for free at <a href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">quizetide.bytebrim.com</a>. To keep the service sustainable and cover hosting and AI processing costs, ByteBrim may show non-intrusive ads or offer optional paid upgrades in the future.
+                QuizTide is free to use at <a href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">quizetide.bytebrim.com</a>. To keep the service free and fair for everyone, generation is rate-limited to <strong>10 requests per minute</strong>. To cover hosting and AI costs, ByteBrim may display non-intrusive ads and may introduce an optional ad-free Pro tier in the future.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Do I need to create an account to use QuizTide?</summary>
+            <summary>10. Do I need to create an account to use QuizTide?</summary>
             <div class="faq-answer">
               <p>
-                You can open QuizTide right in your browser and start generating quizzes without a complicated onboarding process.
+                No account or sign-up is required. You can open QuizTide, upload a PDF, and start practicing immediately. Your quiz library and attempt scores are saved automatically in your browser's <code>localStorage</code> on that device.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Still have a question or found a bug?</summary>
+            <summary>11. Still have a question or found a bug?</summary>
             <div class="faq-answer">
               <p>
-                Reach out to us anytime at <a href="mailto:support@bytebrim.com">support@bytebrim.com</a> or visit our <a href="/contact/">Contact page</a>.
+                Email us anytime at <a href="mailto:support@bytebrim.com">support@bytebrim.com</a> or visit our <a href="/contact/">Contact page</a>.
               </p>
             </div>
           </details>

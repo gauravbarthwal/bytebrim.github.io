@@ -79,10 +79,10 @@
             Upload study PDFs, lecture notes, or handouts and generate tailored practice quizzes to test your understanding before exam day.
           </p>
           <ul class="check-list">
-            <li>AI-generated questions directly from your uploaded documents</li>
-            <li>Configurable question count, difficulty, and quiz settings</li>
-            <li>Instant answer checking and review feedback</li>
-            <li>Privacy-conscious workflow with local browser storage</li>
+            <li>Local-first PDF parsing right in your browser (up to 20 MB &amp; 100 pages)</li>
+            <li>Pick your page range, 5–20 questions, difficulty, and question types</li>
+            <li>Practice Mode (instant feedback) &amp; Exam Mode with source page citations</li>
+            <li>No sign-up required — saves up to 25 quizzes in your browser</li>
           </ul>
           <a class="btn btn-primary" style="width: 100%;" href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">Open QuizTide Web App</a>
         </aside>
@@ -132,23 +132,23 @@
         <div class="grid-3">
           <article class="card">
             <span class="step-num">1</span>
-            <h3>Upload Your Study Files</h3>
+            <h3>Select Your PDF &amp; Pages</h3>
             <p>
-              Select your PDF or supported study document in QuizTide. Combine notes, chapters, or handouts depending on what you want to review.
+              Load any digital PDF (up to 20 MB and 100 pages) in QuizTide and choose a Start Page to End Page range to focus on a specific chapter.
             </p>
           </article>
           <article class="card">
             <span class="step-num">2</span>
             <h3>Configure Your Quiz</h3>
             <p>
-              Set your preferred number of questions and quiz options so the generated questionnaire matches your time limit and study depth.
+              Choose 5, 10, 15, or 20 questions, set Easy, Medium, or Hard difficulty, mix question types, and pick Practice Mode or Exam Mode.
             </p>
           </article>
           <article class="card">
             <span class="step-num">3</span>
             <h3>Practice &amp; Review</h3>
             <p>
-              Answer questions interactively, check your score right away, and review explanations to quickly close gaps in your understanding.
+              Answer questions interactively with explanations and exact PDF source page references, with your library saved locally in your browser.
             </p>
           </article>
         </div>
@@ -200,28 +200,28 @@
 
         <div class="faq-list">
           <details class="faq-item">
-            <summary>What happens to my uploaded PDFs and is my data private?</summary>
+            <summary>What happens to my uploaded PDF and is my data private?</summary>
             <div class="faq-answer">
               <p>
-                Your uploaded files are processed only to extract text and generate your quiz questions. ByteBrim does not sell your documents or personal information. Session data and preferences are stored locally in your browser via <code>localStorage</code> where applicable. Read our full <a href="/privacy/">Privacy Policy</a> for details.
+                Your raw PDF never leaves your browser—parsing and text extraction happen locally on your device via PDF.js. Only the extracted text from your selected page range is sent over HTTPS to generate questions, and your quizzes (up to 25) and attempts (up to 50) stay in your browser's <code>localStorage</code>. Read our <a href="/privacy/">Privacy Policy</a> for details.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>What file types, file sizes, and number of files are supported?</summary>
+            <summary>What file types, file sizes, and page limits are supported?</summary>
             <div class="faq-answer">
               <p>
-                QuizTide is designed primarily around PDF study documents and supported text/document formats. Exact per-upload file count and file size limits are clearly displayed right inside the QuizTide uploader so you always know what fits in a single quiz session.
+                QuizTide processes 1 digital PDF (<code>.pdf</code> with selectable text) per quiz session, up to <strong>20 MB</strong> and <strong>100 pages</strong>, with a Start Page to End Page selector and a 180,000-character text cap per quiz.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>How many questions can I generate per quiz?</summary>
+            <summary>How many questions and quiz modes can I configure?</summary>
             <div class="faq-answer">
               <p>
-                You can configure the number of questions before generating your quiz—from short revision sets to longer practice questionnaires, scaled to the length and richness of your uploaded material.
+                Choose <strong>5, 10, 15, or 20 questions</strong>, set <strong>Easy, Medium, or Hard</strong> difficulty, mix Multiple Choice, Multi-Select, and True/False questions, and study in <strong>Practice Mode</strong> or <strong>Exam Mode</strong>.
               </p>
             </div>
           </details>
