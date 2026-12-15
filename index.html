@@ -40,7 +40,8 @@
         "name": "QuizTide",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
-        "url": "https://quizetide.bytebrim.com",
+        "url": "https://quiztide.bytebrim.com/",
+        "image": "https://bytebrim.com/assets/quiztide-preview.png",
         "creator": {
           "@type": "Organization",
           "name": "ByteBrim"
@@ -61,6 +62,8 @@
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/" aria-current="page">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
         <a href="/faq/">FAQ</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
@@ -81,7 +84,7 @@
             customizable quizzes in seconds.
           </p>
           <div class="cta-group">
-            <a class="btn btn-primary" href="https://quizetide.bytebrim.com" target="_blank"
+            <a class="btn btn-primary" href="https://quiztide.bytebrim.com/" target="_blank"
               rel="noopener noreferrer">Launch QuizTide &rarr;</a>
             <a class="btn btn-secondary" href="#how-it-works">See How It Works</a>
           </div>
@@ -91,7 +94,10 @@
 
         <aside class="product-card" aria-label="QuizTide product summary">
           <span class="product-badge">Featured Product</span>
-          <h2>QuizTide</h2>
+          <div class="product-title-row">
+            <img class="product-logo" src="/assets/quiztide-logo-192.png" alt="QuizTide logo" width="44" height="44" />
+            <h2>QuizTide</h2>
+          </div>
           <p>
             Upload study PDFs, lecture notes, or handouts and generate tailored practice quizzes to test your
             understanding before exam day.
@@ -100,9 +106,10 @@
             <li>Local-first PDF parsing right in your browser (up to 20 MB &amp; 100 pages)</li>
             <li>Pick your page range, 5–20 questions, difficulty, and question types</li>
             <li>Practice Mode (instant feedback) &amp; Exam Mode with source page citations</li>
+            <li>Printable PDFs with Answer Keys &amp; shareable score cards</li>
             <li>No sign-up required — saves up to 25 quizzes in your browser</li>
           </ul>
-          <a class="btn btn-primary" style="width: 100%;" href="https://quizetide.bytebrim.com" target="_blank"
+          <a class="btn btn-primary" style="width: 100%;" href="https://quiztide.bytebrim.com/" target="_blank"
             rel="noopener noreferrer">Open QuizTide Web App</a>
         </aside>
       </div>
@@ -118,6 +125,12 @@
             structured questionnaires.
           </p>
         </div>
+
+        <figure class="product-preview">
+          <a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer" aria-label="Open QuizTide web app">
+            <img src="/assets/quiztide-preview.png" alt="QuizTide — Turn Any PDF into an Interactive Quiz with Practice &amp; Exam modes, printable PDFs with Answer Keys, and shareable score cards" loading="lazy" />
+          </a>
+        </figure>
 
         <div class="grid-3">
           <article class="card">
@@ -221,6 +234,63 @@
       </div>
     </section>
 
+    <section class="section" id="study-guides">
+      <div class="container">
+        <div class="section-header">
+          <h2>Evidence-Based Study Guides</h2>
+          <p>Practical workflows on active recall, spaced repetition, and exam simulation to help you get more out of every study session.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card guide-card">
+            <div>
+              <div class="guide-meta">
+                <span class="guide-tag">Active Recall</span>
+                <span>7 min read</span>
+              </div>
+              <h3><a href="/guides/active-recall-from-pdfs/">Active Recall from PDFs: Stop Passive Rereading</a></h3>
+              <p>
+                Why highlighting creates the illusion of competence, and a 4-step retrieval workflow for any digital PDF.
+              </p>
+            </div>
+            <a class="guide-link" href="/guides/active-recall-from-pdfs/">Read guide &rarr;</a>
+          </article>
+
+          <article class="card guide-card">
+            <div>
+              <div class="guide-meta">
+                <span class="guide-tag">Memory Science</span>
+                <span>8 min read</span>
+              </div>
+              <h3><a href="/guides/spaced-repetition-exam-schedule/">Spaced Repetition Schedules for Exams</a></h3>
+              <p>
+                Ready-to-use 7-day, 14-day, and 30-day review calendars paired with self-quizzing and traffic-light tracking.
+              </p>
+            </div>
+            <a class="guide-link" href="/guides/spaced-repetition-exam-schedule/">Read guide &rarr;</a>
+          </article>
+
+          <article class="card guide-card">
+            <div>
+              <div class="guide-meta">
+                <span class="guide-tag">Exam Strategy</span>
+                <span>6 min read</span>
+              </div>
+              <h3><a href="/guides/practice-mode-vs-exam-mode/">Practice Mode vs. Exam Simulation</a></h3>
+              <p>
+                When immediate feedback speeds up learning and when delayed feedback builds real test-day confidence.
+              </p>
+            </div>
+            <a class="guide-link" href="/guides/practice-mode-vs-exam-mode/">Read guide &rarr;</a>
+          </article>
+        </div>
+
+        <p style="margin-top: 1.5rem;">
+          <a class="btn btn-secondary" href="/guides/">Explore All Study Guides &rarr;</a>
+        </p>
+      </div>
+    </section>
+
     <section class="section section-alt" id="faq-preview">
       <div class="container">
         <div class="section-header">
@@ -277,7 +347,7 @@
             <h2>Ready to turn your notes into a practice quiz?</h2>
             <p>Launch QuizTide now and start testing your knowledge directly from your PDFs.</p>
           </div>
-          <a class="btn btn-primary" href="https://quizetide.bytebrim.com" target="_blank"
+          <a class="btn btn-primary" href="https://quiztide.bytebrim.com/" target="_blank"
             rel="noopener noreferrer">Launch QuizTide &rarr;</a>
         </div>
       </div>
@@ -299,8 +369,10 @@
         <div class="footer-col">
           <h3>Product &amp; Resources</h3>
           <ul class="footer-links">
-            <li><a href="https://quizetide.bytebrim.com" target="_blank" rel="noopener noreferrer">Launch QuizTide</a>
+            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a>
             </li>
+            <li><a href="/guides/">Study Guides</a></li>
+            <li><a href="/about/">About ByteBrim</a></li>
             <li><a href="/faq/">Frequently Asked Questions</a></li>
             <li><a href="/contact/">Contact &amp; Support</a></li>
           </ul>
