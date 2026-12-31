@@ -4,40 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About ByteBrim — Privacy-First Learning &amp; Productivity Tools</title>
-  <meta name="description" content="Learn about ByteBrim, the independent software studio behind QuizTide, our local-first engineering principles, and our mission to help students study smarter." />
+  <meta name="description" content="Learn about ByteBrim, the independent software studio behind Prepbrim, our AI quiz generator for students preparing for exams and teachers creating quizzes from PDFs." />
   <link rel="canonical" href="https://bytebrim.com/about/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="About ByteBrim — Privacy-First Learning &amp; Productivity Tools" />
-  <meta property="og:description" content="ByteBrim is an independent software studio building practical, browser-first web tools like QuizTide and evidence-based study guides." />
+  <meta property="og:description" content="ByteBrim is an independent software studio building browser-first tools like Prepbrim for students preparing for exams and teachers generating classroom quizzes from PDFs." />
   <meta property="og:url" content="https://bytebrim.com/about/" />
-  <meta property="og:image" content="https://bytebrim.com/assets/og-image.png" />
+  <meta property="og:image" content="https://bytebrim.com/assets/og-image.png?v=7" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="ByteBrim — Home of QuizTide, Turn PDFs and Study Notes into Interactive Quizzes" />
+  <meta property="og:image:alt" content="ByteBrim — Home of Prepbrim, Turn PDFs and Study Notes into Interactive Quizzes" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://bytebrim.com/assets/og-image.png" />
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/assets/favicon-48x48.png" type="image/png" sizes="48x48" />
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
-  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <meta name="twitter:image" content="https://bytebrim.com/assets/og-image.png?v=7" />
+  <link rel="icon" href="/assets/favicon.svg?v=6" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-48x48.png?v=6" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" sizes="180x180" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="/assets/styles.css?v=7" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6666138308764679"
     crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">B</span>
-        <span>ByteBrim</span>
+      <a class="brand" href="/" aria-label="Bytebrim home">
+        <svg class="brand-lockup" viewBox="0 0 160 36" width="160" height="36" fill="none" aria-hidden="true">
+          <path transform="translate(6 7.2) scale(2.4)" fill-rule="evenodd" d="M0 0H2V3H5V4H6V8H5V9H0ZM2 5V7H4V5Z" fill="#6C35CE" />
+          <text x="28" y="28.4" fill="#2E194D" font-family="'Space Grotesk', system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.03em">bytebrim</text>
+        </svg>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/tools/">Tools</a>
-        <a href="/guides/">Guides</a>
-        <a href="/about/" aria-current="page">About</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-      </nav>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+      <div class="site-nav-wrap" id="site-nav-wrap">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/tools/">Tools</a>
+          <a href="/guides/">Guides</a>
+          <a href="/about/" aria-current="page">About</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <a class="btn btn-accent nav-cta" href="https://prepbrim.bytebrim.com/" target="_blank" rel="noopener noreferrer">Open Prepbrim</a>
+      </div>
     </div>
   </header>
 
@@ -63,17 +79,52 @@
             Our work sits at the intersection of <strong>cognitive science</strong> and <strong>practical software engineering</strong>. Decades of learning research show that active recall, spaced repetition, and realistic self-testing dramatically outperform passive rereading. Yet most students still spend hours highlighting PDFs because turning raw notes into good practice questions takes too much manual effort.
           </p>
 
-          <h2>Our Flagship Product: QuizTide</h2>
-          <figure class="product-preview">
-            <a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer" aria-label="Open QuizTide web app">
-              <img src="/assets/quiztide-preview.png" alt="QuizTide — Turn Any PDF into an Interactive Quiz" loading="lazy" />
-            </a>
-          </figure>
+          <h2>Our Flagship Product: Prepbrim</h2>
+          <aside class="spec-sheet" aria-label="Prepbrim specification summary">
+            <div class="spec-sheet-head">
+              <div class="spec-brand">
+                <img class="spec-brand-icon" src="/assets/prepbrim-icon-192.png" alt="Prepbrim icon" width="36" height="36" />
+                <div>
+                  <strong>Prepbrim</strong>
+                  <span>prepbrim.bytebrim.com</span>
+                </div>
+              </div>
+              <span class="spec-tag">Web app &middot; Free</span>
+            </div>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">PDF parsing</th>
+                  <td>Local on-device via PDF.js</td>
+                </tr>
+                <tr>
+                  <th scope="row">File &amp; page limits</th>
+                  <td>20 MB &middot; 100 pp &middot; 180k chars</td>
+                </tr>
+                <tr>
+                  <th scope="row">Question counts</th>
+                  <td>5, 10, 15, or 20 per quiz</td>
+                </tr>
+                <tr>
+                  <th scope="row">Local browser library</th>
+                  <td>25 quizzes &middot; 50 attempts</td>
+                </tr>
+                <tr>
+                  <th scope="row">Exports</th>
+                  <td>Printable PDF + answer key</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="spec-sheet-foot">
+              <span>No account required to start</span>
+              <a class="link-ink link-ink-accent" href="https://prepbrim.bytebrim.com/" target="_blank" rel="noopener noreferrer">Open Prepbrim &rarr;</a>
+            </div>
+          </aside>
           <p>
-            <a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer"><strong>QuizTide</strong></a> is our browser-based AI PDF to quiz generator designed to close that gap. Instead of uploading entire textbooks to a remote database, QuizTide parses digital PDFs locally on your device using PDF.js, lets you select the exact page range you are studying, and helps you build a customizable practice quiz from PDF study notes—complete with explanations, source page citations, printable PDFs with Answer Keys, and shareable score cards.
+            <a href="https://prepbrim.bytebrim.com/" target="_blank" rel="noopener noreferrer"><strong>Prepbrim</strong></a> is our browser-based AI PDF to quiz generator built for both <strong>students and educators</strong>. Instead of uploading entire textbooks to a remote database, Prepbrim parses digital PDFs locally on your device using PDF.js and lets you select the exact page range you need. Students use it to prepare for exams by building customizable practice quizzes from PDF study notes, while teachers and tutors use it to draft syllabus-aligned quizzes, review questions, and printable PDF assessments with Answer Keys in minutes.
           </p>
           <p>
-            Every design decision in QuizTide reflects how students actually prepare for exams:
+            Every design decision in Prepbrim reflects how students prepare for exams and how teachers create classroom assessments:
           </p>
           <ul>
             <li><strong>Zero friction to start:</strong> No account creation or paywall blocking your first session.</li>
@@ -116,12 +167,12 @@
 
           <h2>Evidence-Based Study Guides</h2>
           <p>
-            Software alone does not guarantee better exam scores—study habits matter just as much. That is why we publish free, original <a href="/guides/">Study Guides</a> on <strong>bytebrim.com</strong> covering active recall, OCR for scanned PDFs, exam error logs, technical certification prep, and spaced repetition schedules. Every guide is written to be useful on its own, whether or not you use QuizTide.
+            Software alone does not guarantee better exam scores—study habits matter just as much. That is why we publish free, original <a href="/guides/">Study Guides</a> on <strong>bytebrim.com</strong> covering active recall, OCR for scanned PDFs, exam error logs, technical certification prep, and spaced repetition schedules. Every guide is written to be useful on its own, whether or not you use Prepbrim.
           </p>
 
           <div class="callout">
-            <p style="margin: 0 0 0.4rem;"><strong>Have feedback or a tool idea?</strong></p>
-            <p style="margin: 0;">
+            <p><strong>Have feedback or a tool idea?</strong></p>
+            <p>
               ByteBrim is actively maintained and shaped by reader and student feedback. Reach out anytime at <a href="mailto:support@bytebrim.com"><strong>support@bytebrim.com</strong></a> or visit our <a href="/contact/">Contact page</a>.
             </p>
           </div>
@@ -149,28 +200,30 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a class="brand" href="/">
-            <span class="brand-mark" aria-hidden="true">B</span>
-            <span>ByteBrim</span>
-          </a>
-          <p>Building focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
+          <a class="brand" href="/" aria-label="Bytebrim home">
+        <svg class="brand-lockup" viewBox="0 0 160 36" width="160" height="36" fill="none" aria-hidden="true">
+          <path transform="translate(6 7.2) scale(2.4)" fill-rule="evenodd" d="M0 0H2V3H5V4H6V8H5V9H0ZM2 5V7H4V5Z" fill="#6C35CE" />
+          <text x="28" y="28.4" fill="#2E194D" font-family="'Space Grotesk', system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.03em">bytebrim</text>
+        </svg>
+      </a>
+          <p>Focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
         </div>
         <div class="footer-col">
-          <h3>Product &amp; Resources</h3>
+          <h3>Product and resources</h3>
           <ul class="footer-links">
-            <li><a href="/tools/">Study Tools</a></li>
-            <li><a href="/guides/">Study Guides</a></li>
+            <li><a href="/tools/">Study tools</a></li>
+            <li><a href="/guides/">Study guides</a></li>
             <li><a href="/about/">About ByteBrim</a></li>
-            <li><a href="/faq/">Frequently Asked Questions</a></li>
-            <li><a href="/contact/">Contact &amp; Support</a></li>
-            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
+            <li><a href="/faq/">Frequently asked questions</a></li>
+            <li><a href="/contact/">Contact and support</a></li>
+            <li><a href="https://prepbrim.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch Prepbrim</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Legal &amp; Contact</h3>
+          <h3>Legal and contact</h3>
           <ul class="footer-links">
-            <li><a href="/privacy/">Privacy Policy</a></li>
-            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of service</a></li>
             <li><a href="mailto:support@bytebrim.com">support@bytebrim.com</a></li>
           </ul>
         </div>
@@ -181,5 +234,6 @@
       </div>
     </div>
   </footer>
+  <script src="/assets/motion.js?v=7" defer></script>
 </body>
 </html>

@@ -10,13 +10,17 @@
   <meta property="og:title" content="Cornell Notes vs. Self-Quizzing: A Side-by-Side Worked Example" />
   <meta property="og:description" content="Compare three real study outputs built from the exact same passage on TCP three-way handshake and congestion control." />
   <meta property="og:url" content="https://bytebrim.com/guides/cornell-notes-vs-active-recall-worked-example/" />
-  <meta property="og:image" content="https://bytebrim.com/assets/og-image.png" />
+  <meta property="og:image" content="https://bytebrim.com/assets/og-image.png?v=7" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://bytebrim.com/assets/og-image.png" />
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/assets/favicon-48x48.png" type="image/png" sizes="48x48" />
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
-  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <meta name="twitter:image" content="https://bytebrim.com/assets/og-image.png?v=7" />
+  <link rel="icon" href="/assets/favicon.svg?v=6" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-48x48.png?v=6" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" sizes="180x180" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="/assets/styles.css?v=7" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6666138308764679"
     crossorigin="anonymous"></script>
   <script type="application/ld+json">
@@ -36,18 +40,30 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">B</span>
-        <span>ByteBrim</span>
+      <a class="brand" href="/" aria-label="Bytebrim home">
+        <svg class="brand-lockup" viewBox="0 0 160 36" width="160" height="36" fill="none" aria-hidden="true">
+          <path transform="translate(6 7.2) scale(2.4)" fill-rule="evenodd" d="M0 0H2V3H5V4H6V8H5V9H0ZM2 5V7H4V5Z" fill="#6C35CE" />
+          <text x="28" y="28.4" fill="#2E194D" font-family="'Space Grotesk', system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.03em">bytebrim</text>
+        </svg>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/tools/">Tools</a>
-        <a href="/guides/" aria-current="page">Guides</a>
-        <a href="/about/">About</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-      </nav>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+      <div class="site-nav-wrap" id="site-nav-wrap">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/tools/">Tools</a>
+          <a href="/guides/" aria-current="page">Guides</a>
+          <a href="/about/">About</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <a class="btn btn-accent nav-cta" href="https://prepbrim.bytebrim.com/" target="_blank" rel="noopener noreferrer">Open Prepbrim</a>
+      </div>
     </div>
   </header>
 
@@ -82,7 +98,7 @@
             Read this short passage—representative of a standard university computer networks textbook:
           </p>
           <div class="callout">
-            <p style="margin: 0;">
+            <p>
               "Before sending application data, TCP establishes a reliable connection with a three-way handshake: the client sends a <strong>SYN</strong> segment with an initial sequence number, the server replies with <strong>SYN-ACK</strong> (acknowledging the client's sequence number + 1 and supplying its own), and the client finishes with an <strong>ACK</strong>. Once connected, TCP regulates sending rate with AIMD (Additive Increase, Multiplicative Decrease). In Slow Start, the congestion window (<code>cwnd</code>) doubles every round-trip time until it reaches <code>ssthresh</code>; afterward, Congestion Avoidance increases <code>cwnd</code> linearly by roughly 1 MSS per RTT. On a <strong>timeout</strong>, TCP sets <code>ssthresh = cwnd / 2</code> and resets <code>cwnd</code> to 1 MSS; on <strong>three duplicate ACKs</strong>, Fast Recovery halves <code>cwnd</code> instead of dropping all the way to 1 MSS."
             </p>
           </div>
@@ -220,28 +236,30 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a class="brand" href="/">
-            <span class="brand-mark" aria-hidden="true">B</span>
-            <span>ByteBrim</span>
-          </a>
-          <p>Building focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
+          <a class="brand" href="/" aria-label="Bytebrim home">
+        <svg class="brand-lockup" viewBox="0 0 160 36" width="160" height="36" fill="none" aria-hidden="true">
+          <path transform="translate(6 7.2) scale(2.4)" fill-rule="evenodd" d="M0 0H2V3H5V4H6V8H5V9H0ZM2 5V7H4V5Z" fill="#6C35CE" />
+          <text x="28" y="28.4" fill="#2E194D" font-family="'Space Grotesk', system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.03em">bytebrim</text>
+        </svg>
+      </a>
+          <p>Focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
         </div>
         <div class="footer-col">
-          <h3>Product &amp; Resources</h3>
+          <h3>Product and resources</h3>
           <ul class="footer-links">
-            <li><a href="/tools/">Study Tools</a></li>
-            <li><a href="/guides/">Study Guides</a></li>
+            <li><a href="/tools/">Study tools</a></li>
+            <li><a href="/guides/">Study guides</a></li>
             <li><a href="/about/">About ByteBrim</a></li>
-            <li><a href="/faq/">Frequently Asked Questions</a></li>
-            <li><a href="/contact/">Contact &amp; Support</a></li>
-            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
+            <li><a href="/faq/">Frequently asked questions</a></li>
+            <li><a href="/contact/">Contact and support</a></li>
+            <li><a href="https://prepbrim.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch Prepbrim</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Legal &amp; Contact</h3>
+          <h3>Legal and contact</h3>
           <ul class="footer-links">
-            <li><a href="/privacy/">Privacy Policy</a></li>
-            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of service</a></li>
             <li><a href="mailto:support@bytebrim.com">support@bytebrim.com</a></li>
           </ul>
         </div>
@@ -252,5 +270,6 @@
       </div>
     </div>
   </footer>
+  <script src="/assets/motion.js?v=7" defer></script>
 </body>
 </html>
