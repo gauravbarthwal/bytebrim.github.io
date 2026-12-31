@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cornell Notes vs. Self-Quizzing: Side-by-Side Worked Example | ByteBrim</title>
+  <meta name="description" content="Watch the exact same networking textbook passage converted into passive highlights, Cornell cue/summary notes, and active-recall quiz questions—plus when to combine both." />
+  <link rel="canonical" href="https://bytebrim.com/guides/cornell-notes-vs-active-recall-worked-example/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Cornell Notes vs. Self-Quizzing: A Side-by-Side Worked Example" />
+  <meta property="og:description" content="Compare three real study outputs built from the exact same passage on TCP three-way handshake and congestion control." />
+  <meta property="og:url" content="https://bytebrim.com/guides/cornell-notes-vs-active-recall-worked-example/" />
+  <meta property="og:image" content="https://bytebrim.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bytebrim.com/assets/og-image.png" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6666138308764679"
+    crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cornell Notes vs. Self-Quizzing: A Side-by-Side Worked Example",
+    "description": "Watch the exact same networking textbook passage converted into passive highlights, Cornell cue/summary notes, and active-recall quiz questions—plus when to combine both.",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "author": { "@type": "Organization", "name": "ByteBrim" },
+    "publisher": { "@type": "Organization", "name": "ByteBrim", "url": "https://bytebrim.com/" },
+    "mainEntityOfPage": "https://bytebrim.com/guides/cornell-notes-vs-active-recall-worked-example/"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>ByteBrim</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Tools</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/guides/">Guides</a><span>/</span>
+          <span>Cornell Notes vs. Self-Quizzing</span>
+        </nav>
+        <h1>Cornell Notes vs. Self-Quizzing: A Side-by-Side Worked Example</h1>
+        <p class="lead">
+          Advice about note-taking is usually abstract. Let's take one concrete paragraph from computer networking and convert it into passive highlights, Cornell notes, and self-test questions so you can see the difference directly.
+        </p>
+        <div class="article-meta">
+          <span class="guide-tag">Note-Taking</span>
+          <span>By ByteBrim Team</span>
+          <span>&bull;</span>
+          <span>7 min read</span>
+          <span>&bull;</span>
+          <span>December 27, 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="prose">
+          <h2>The Source Passage (TCP Setup &amp; Congestion Control)</h2>
+          <p>
+            Read this short passage—representative of a standard university computer networks textbook:
+          </p>
+          <div class="callout">
+            <p style="margin: 0;">
+              "Before sending application data, TCP establishes a reliable connection with a three-way handshake: the client sends a <strong>SYN</strong> segment with an initial sequence number, the server replies with <strong>SYN-ACK</strong> (acknowledging the client's sequence number + 1 and supplying its own), and the client finishes with an <strong>ACK</strong>. Once connected, TCP regulates sending rate with AIMD (Additive Increase, Multiplicative Decrease). In Slow Start, the congestion window (<code>cwnd</code>) doubles every round-trip time until it reaches <code>ssthresh</code>; afterward, Congestion Avoidance increases <code>cwnd</code> linearly by roughly 1 MSS per RTT. On a <strong>timeout</strong>, TCP sets <code>ssthresh = cwnd / 2</code> and resets <code>cwnd</code> to 1 MSS; on <strong>three duplicate ACKs</strong>, Fast Recovery halves <code>cwnd</code> instead of dropping all the way to 1 MSS."
+            </p>
+          </div>
+
+          <h2>Method A: Passive Highlighting (What Most Students Do)</h2>
+          <p>
+            With a highlighter, a student marks phrases like <em>"three-way handshake," "SYN, SYN-ACK, ACK," "AIMD," "doubles every round-trip time,"</em> and <em>"sets ssthresh = cwnd / 2."</em>
+          </p>
+          <p>
+            <strong>Why it stalls on exams:</strong> When you revisit those highlights a week later, your eyes see the right terms neatly illuminated—but nothing forces you to remember whether <code>cwnd</code> resets to 1 MSS on a timeout or on three duplicate ACKs. That exact distinction is what midterm questions test.
+          </p>
+
+          <h2>Method B: Cornell Notes (Structured Capture + Cue Column)</h2>
+          <p>
+            Cornell notes divide the page into a narrow left <strong>Cue Column</strong> (questions), a wide right <strong>Notes Column</strong> (concise bullets), and a 2-sentence <strong>Summary</strong> at the bottom:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Cue Column (Cover Notes to Test)</th>
+                <th>Notes Column (Concise Own Words)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>3-way handshake order &amp; sequence numbers?</td>
+                <td>1) Client &rarr; SYN (ISN=x)<br />2) Server &rarr; SYN-ACK (ack=x+1, ISN=y)<br />3) Client &rarr; ACK (ack=y+1)</td>
+              </tr>
+              <tr>
+                <td>Slow Start vs. Congestion Avoidance growth?</td>
+                <td><strong>Slow Start:</strong> doubles/RTT (exponential) until <code>ssthresh</code>.<br /><strong>Congestion Avoidance:</strong> +1 MSS/RTT (linear) after <code>ssthresh</code>.</td>
+              </tr>
+              <tr>
+                <td>Timeout vs. 3 duplicate ACKs?</td>
+                <td><strong>Timeout (severe):</strong> <code>ssthresh = cwnd/2</code>, <code>cwnd = 1 MSS</code>.<br /><strong>3 dup ACKs (mild):</strong> <code>ssthresh = cwnd/2</code>, <code>cwnd = cwnd/2</code> (Fast Recovery).</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            <strong>Bottom Summary:</strong> <em>"TCP opens reliably via SYN/SYN-ACK/ACK, probes bandwidth exponentially until <code>ssthresh</code> then linearly, and cuts rate more harshly on a timeout than on 3 duplicate ACKs."</em>
+          </p>
+          <p>
+            <strong>Strength:</strong> Excellent synthesis and a single clean page to review during finals week. Notice that the left cue column actually turns your Cornell sheet into a mini recall tool—<em>if</em> you remember to physically cover the right column when studying.
+          </p>
+
+          <h2>Method C: Direct Self-Quizzing (Retrieval-First Practice)</h2>
+          <p>
+            Instead of maintaining a neat two-column layout, self-quizzing converts the same passage straight into exam-style prompts that force discrimination and calculation:
+          </p>
+          <ol>
+            <li><strong>Applied math question:</strong> <em>Suppose <code>cwnd = 16 MSS</code> and <code>ssthresh = 8 MSS</code>. If a timeout occurs, what are the new values of <code>ssthresh</code> and <code>cwnd</code>?</em><br />
+              <span class="field-hint">Answer: <code>ssthresh = 8 MSS</code>, <code>cwnd = 1 MSS</code> (Slow Start resumes).</span>
+            </li>
+            <li><strong>Discrimination question:</strong> <em>Why does three duplicate ACKs trigger Fast Recovery instead of resetting <code>cwnd</code> to 1 MSS?</em><br />
+              <span class="field-hint">Answer: Later segments are still reaching the receiver, signaling mild congestion rather than a dead link.</span>
+            </li>
+            <li><strong>Sequence check:</strong> <em>If a client sends SYN with sequence number 500, what acknowledgment number does the server send in its SYN-ACK?</em><br />
+              <span class="field-hint">Answer: 501 (client ISN + 1).</span>
+            </li>
+          </ol>
+          <p>
+            <strong>Strength:</strong> Highest transfer to actual exam questions, because it rehearses calculation and comparison directly rather than only recalling definitions.
+          </p>
+
+          <h2>Time &amp; Retention Comparison</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Initial Effort (per 10 pages)</th>
+                <th>7-Day Exam Readiness</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Passive highlighting</td>
+                <td>~15 min</td>
+                <td>Low — high illusion of competence</td>
+                <td>Quickly marking a page reference only</td>
+              </tr>
+              <tr>
+                <td>Cornell notes (notes + cues)</td>
+                <td>~35–45 min</td>
+                <td>High — <em>only if</em> right column is covered</td>
+                <td>Complex lectures needing structure &amp; diagrams</td>
+              </tr>
+              <tr>
+                <td>Self-quizzing + source audit</td>
+                <td>~20–25 min</td>
+                <td>Very High — directly rehearses exam format</td>
+                <td>High-yield revision &amp; spaced recall passes</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>The Hybrid Workflow That Saves Hours</h2>
+          <p>
+            You do not have to choose exclusively between Cornell notes and self-quizzing. During a brand-new, confusing lecture, jot down <strong>only the Cornell cue questions and key equations</strong> (skip copying full paragraphs that already sit in your PDF). Then close the PDF and spend the remaining time answering applied self-quiz questions on that page range—saving hours of transcription while getting the structural clarity of Cornell notes.
+          </p>
+
+          <div class="tool-promo-box">
+            <div>
+              <h3>Practice the 15–10–5 Cycle</h3>
+              <p>Read for 15 minutes, test yourself closed-book for 10 minutes, and break for 5 using our free browser Study Timer.</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="/tools/study-timer/">Open Study Timer &rarr;</a>
+          </div>
+
+          <div class="related-box">
+            <h2>Continue Reading</h2>
+            <div class="grid-2">
+              <article class="card guide-card">
+                <div>
+                  <span class="guide-tag">Active Recall</span>
+                  <h3><a href="/guides/active-recall-from-pdfs/">Active Recall from PDFs: Stop Passive Rereading</a></h3>
+                </div>
+                <a class="guide-link" href="/guides/active-recall-from-pdfs/">Read guide &rarr;</a>
+              </article>
+              <article class="card guide-card">
+                <div>
+                  <span class="guide-tag">Question Design</span>
+                  <h3><a href="/guides/multiple-choice-vs-true-false-questions/">Multiple Choice, Multi-Select, and True/False Formats</a></h3>
+                </div>
+                <a class="guide-link" href="/guides/multiple-choice-vs-true-false-questions/">Read guide &rarr;</a>
+              </article>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>ByteBrim</span>
+          </a>
+          <p>Building focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product &amp; Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/tools/">Study Tools</a></li>
+            <li><a href="/guides/">Study Guides</a></li>
+            <li><a href="/about/">About ByteBrim</a></li>
+            <li><a href="/faq/">Frequently Asked Questions</a></li>
+            <li><a href="/contact/">Contact &amp; Support</a></li>
+            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Contact</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="mailto:support@bytebrim.com">support@bytebrim.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ByteBrim. All rights reserved.</span>
+        <span>Support: <a href="mailto:support@bytebrim.com">support@bytebrim.com</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

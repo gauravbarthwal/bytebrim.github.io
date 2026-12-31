@@ -19,7 +19,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/favicon-48x48.png" type="image/png" sizes="48x48" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
-  <link rel="stylesheet" href="/assets/styles.css?v=2" />
+  <link rel="stylesheet" href="/assets/styles.css?v=3" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6666138308764679"
     crossorigin="anonymous"></script>
 </head>
@@ -32,11 +32,10 @@
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/">Home</a>
+        <a href="/tools/">Tools</a>
         <a href="/guides/">Guides</a>
         <a href="/about/" aria-current="page">About</a>
         <a href="/faq/">FAQ</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
         <a href="/contact/">Contact</a>
       </nav>
     </div>
@@ -49,6 +48,7 @@
         <p class="lead">
           An independent software studio building lightweight, privacy-conscious web tools and practical learning guides for students, educators, and self-learners.
         </p>
+        <p class="meta-note"><strong>Last updated:</strong> December 31, 2026</p>
       </div>
     </section>
 
@@ -70,7 +70,7 @@
             </a>
           </figure>
           <p>
-            <a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer"><strong>QuizTide</strong></a> is our browser-based AI quiz generator designed to close that gap. Instead of uploading entire textbooks to a remote database, QuizTide parses digital PDFs locally on your device using PDF.js, lets you select the exact page range you are studying, and generates customizable practice quizzes with explanations, source page citations, printable PDFs with Answer Keys, and shareable score cards.
+            <a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer"><strong>QuizTide</strong></a> is our browser-based AI PDF to quiz generator designed to close that gap. Instead of uploading entire textbooks to a remote database, QuizTide parses digital PDFs locally on your device using PDF.js, lets you select the exact page range you are studying, and helps you build a customizable practice quiz from PDF study notes—complete with explanations, source page citations, printable PDFs with Answer Keys, and shareable score cards.
           </p>
           <p>
             Every design decision in QuizTide reflects how students actually prepare for exams:
@@ -93,9 +93,30 @@
             <li><strong>Sustain free access transparently:</strong> Rather than hiding basic study tools behind steep subscriptions, we aim to keep core tools free to use through non-intrusive advertising and clear disclosures in our <a href="/privacy/">Privacy Policy</a>.</li>
           </ul>
 
+          <h2>Free Browser Study Tools on ByteBrim</h2>
+          <p>
+            Directly on <strong>bytebrim.com</strong>, we maintain four fast, zero-backend <a href="/tools/">Study Tools</a> designed for everyday exam preparation:
+          </p>
+          <ul>
+            <li><strong><a href="/tools/spaced-repetition-scheduler/">Spaced Repetition Schedule Generator</a>:</strong> Staggered review plans with local checklist tracking, CSV export, and <code>.ics</code> calendar downloads.</li>
+            <li><strong><a href="/tools/final-grade-calculator/">Final Exam &amp; Weighted Grade Calculator</a>:</strong> Exact required final exam scores and dynamic syllabus weighting projections.</li>
+            <li><strong><a href="/tools/textbook-reading-planner/">Textbook Reading &amp; Page-Chunk Planner</a>:</strong> Daily page ranges with realistic density-based reading times and active recall allocation.</li>
+            <li><strong><a href="/tools/study-timer/">Read-Recall-Break Study Timer</a>:</strong> Structured 15–10–5 active recall cycles, Pomodoro, and Deep Study presets with local session logging.</li>
+          </ul>
+
+          <h2>Editorial Standards &amp; Methodology</h2>
+          <p>
+            Every guide in our <a href="/guides/">Study Guides</a> library is written and maintained by the ByteBrim Team around concrete, testable workflows rather than vague study platitudes. Our editorial process follows three rules:
+          </p>
+          <ul>
+            <li><strong>Show concrete examples &amp; tradeoffs:</strong> Wherever possible, articles include worked calculations, side-by-side conversion tables, real syllabus templates, and honest edge cases where a technique does <em>not</em> fit.</li>
+            <li><strong>Ground advice in established learning research:</strong> Core recommendations draw on well-replicated findings in retrieval practice, spaced repetition, and feedback timing rather than unverified shortcuts.</li>
+            <li><strong>Keep content accurate and transparently dated:</strong> Every article displays its publication and last-updated date, and we review guides periodically as software tools, PDF readers, and exam formats evolve.</li>
+          </ul>
+
           <h2>Evidence-Based Study Guides</h2>
           <p>
-            Software alone does not guarantee better exam scores—study habits matter just as much. That is why we publish free, original <a href="/guides/">Study Guides</a> on <strong>bytebrim.com</strong> covering active recall, spaced repetition schedules, breaking down dense textbooks, and choosing the right question formats for different subjects. Every guide is written to be practical, clear, and immediately usable whether or not you use QuizTide.
+            Software alone does not guarantee better exam scores—study habits matter just as much. That is why we publish free, original <a href="/guides/">Study Guides</a> on <strong>bytebrim.com</strong> covering active recall, OCR for scanned PDFs, exam error logs, technical certification prep, and spaced repetition schedules. Every guide is written to be useful on its own, whether or not you use QuizTide.
           </p>
 
           <div class="callout">
@@ -112,11 +133,11 @@
       <div class="container">
         <div class="cta-banner">
           <div>
-            <h2>Explore our Study Guides or try QuizTide</h2>
-            <p>Read practical exam-prep strategies or turn your own study PDF into an interactive practice quiz.</p>
+            <h2>Explore our free Study Tools and Guides</h2>
+            <p>Build a spaced repetition calendar, plan a textbook reading schedule, or browse ten worked-example study guides right on bytebrim.com.</p>
           </div>
           <div class="cta-group">
-            <a class="btn btn-primary" href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide &rarr;</a>
+            <a class="btn btn-primary" href="/tools/">Explore Study Tools &rarr;</a>
             <a class="btn btn-secondary" href="/guides/">Browse Study Guides</a>
           </div>
         </div>
@@ -137,11 +158,12 @@
         <div class="footer-col">
           <h3>Product &amp; Resources</h3>
           <ul class="footer-links">
-            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
+            <li><a href="/tools/">Study Tools</a></li>
             <li><a href="/guides/">Study Guides</a></li>
             <li><a href="/about/">About ByteBrim</a></li>
             <li><a href="/faq/">Frequently Asked Questions</a></li>
             <li><a href="/contact/">Contact &amp; Support</a></li>
+            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
           </ul>
         </div>
         <div class="footer-col">

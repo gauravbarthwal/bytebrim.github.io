@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spaced Repetition Schedule Generator (CSV &amp; .ics Export) | ByteBrim</title>
+  <meta name="description" content="Build a custom day-by-day spaced repetition study schedule from your exam date and topic list. Tracks completion locally and exports to CSV or Google/Apple Calendar (.ics)." />
+  <link rel="canonical" href="https://bytebrim.com/tools/spaced-repetition-scheduler/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spaced Repetition Schedule Generator | ByteBrim Tools" />
+  <meta property="og:description" content="Enter your exam date and chapters to generate a staggered spaced repetition calendar with printable checklists and .ics calendar export." />
+  <meta property="og:url" content="https://bytebrim.com/tools/spaced-repetition-scheduler/" />
+  <meta property="og:image" content="https://bytebrim.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bytebrim.com/assets/og-image.png" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6666138308764679"
+    crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Spaced Repetition Schedule Generator",
+    "url": "https://bytebrim.com/tools/spaced-repetition-scheduler/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "ByteBrim", "url": "https://bytebrim.com/" },
+    "description": "Free browser-based spaced repetition exam calendar generator with local checklist tracking, CSV export, and .ics calendar download."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>ByteBrim</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/tools/">Tools</a><span>/</span>
+          <span>Spaced Repetition Scheduler</span>
+        </nav>
+        <h1>Spaced Repetition Schedule Generator</h1>
+        <p class="lead">
+          Turn your exam date and chapter list into a staggered, expanding-interval review plan—complete with browser-saved checkboxes, CSV export, and one-click <code>.ics</code> calendar import.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tool-shell">
+          <div class="tool-grid">
+            <div class="form-stack">
+              <div class="field">
+                <label for="sr-exam-name">Exam or Certification Name</label>
+                <input id="sr-exam-name" type="text" placeholder="e.g. Organic Chemistry Midterm" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="sr-exam-date">Exam Date</label>
+                  <input id="sr-exam-date" type="date" />
+                </div>
+                <div class="field">
+                  <label for="sr-intensity">Review Intensity</label>
+                  <select id="sr-intensity">
+                    <option value="sprint">Sprint (fewer passes)</option>
+                    <option value="balanced" selected>Balanced (recommended)</option>
+                    <option value="deep">Deep (adds final-eve review)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="sr-topics">Topics or Chapters (one per line)</label>
+                <textarea id="sr-topics" rows="6"></textarea>
+                <span class="field-hint">Topics are staggered across the first 40% of your timeline so Day 1 is never overloaded.</span>
+              </div>
+
+              <div class="tool-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="sr-generate">Generate Schedule</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="sr-export-ics">Export .ics Calendar</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="sr-export-csv">Export CSV</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="sr-print">Print</button>
+                <button type="button" class="btn-ghost" id="sr-reset">Reset</button>
+              </div>
+              <div class="notice-bar" id="sr-notice" role="status" aria-live="polite"></div>
+            </div>
+
+            <div>
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-label">Days Left</div>
+                  <div class="stat-value" id="sr-stat-days">—</div>
+                  <div class="stat-sub">Until exam day</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Total Sessions</div>
+                  <div class="stat-value" id="sr-stat-sessions">—</div>
+                  <div class="stat-sub">Across all topics</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Progress</div>
+                  <div class="stat-value" id="sr-stat-completed">0%</div>
+                  <div class="stat-sub" id="sr-stat-completed-sub">0 of 0 done</div>
+                </div>
+              </div>
+
+              <div class="schedule-list" id="sr-output" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h2>How the Expanding Interval Formula Works</h2>
+          <p>
+            Instead of reviewing every chapter on Day 1 and forgetting half of them by exam week, this scheduler adapts your spacing intervals to the exact number of days remaining before your test:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Time Remaining</th>
+                <th>Base Intervals (Days From Topic Intro)</th>
+                <th>Pass Progression</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1–7 days</strong> (Sprint)</td>
+                <td>Day 0, +1, +3, +5</td>
+                <td>First Pass &rarr; Practice Recall &rarr; Exam Simulation</td>
+              </tr>
+              <tr>
+                <td><strong>8–18 days</strong> (Standard)</td>
+                <td>Day 0, +2, +6, +11</td>
+                <td>First Pass &rarr; Practice Recall &rarr; Practice Recall &rarr; Exam Simulation</td>
+              </tr>
+              <tr>
+                <td><strong>19+ days</strong> (Finals / Cert)</td>
+                <td>Day 0, +2, +6, +13, +22</td>
+                <td>First Pass &rarr; 3x Practice Recall &rarr; Exam Simulation</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            All topic dates are automatically clamped so your final review lands no later than the day before your exam. Your topic list and checkmarks are saved privately in your browser's <code>localStorage</code> so you can close the tab and pick up right where you left off.
+          </p>
+
+          <h2>What to Do During Each Session Phase</h2>
+          <ul>
+            <li><strong>First Pass:</strong> Read the chapter or lecture deck once for structure, take minimal notes, and verify basic comprehension with a quick self-check.</li>
+            <li><strong>Practice Recall:</strong> Start with the notes closed. Attempt questions or write out mechanisms from memory first, then reopen only the specific pages you missed.</li>
+            <li><strong>Exam Simulation:</strong> Complete a timed, no-hints review under test-like conditions so you can measure genuine readiness rather than familiarity.</li>
+          </ul>
+
+          <h2>What If You Miss a Day?</h2>
+          <p>
+            Missing a scheduled review does not ruin your plan. Rather than trying to double up on everything in a panic, mark the easiest topics (where your last quiz was 85%+) as done and prioritize the missed <strong>First Pass</strong> or weakest <strong>Practice Recall</strong> items first. You can also adjust your intensity setting or shorten the list to focus on high-weight exam domains.
+          </p>
+
+          <h2>Worked 14-Day Example</h2>
+          <p>
+            Suppose you have 14 days before a midterm covering 5 chapters. With Balanced intensity, Chapter 1 begins on Day 0 (today) and returns on Days 2, 6, and 11. Chapter 5 begins around Day 5 (40% of the window) and is reviewed again on Days 7 and 11–13. The result is a steady daily rhythm of 1–3 focused review blocks instead of a 10-hour cram on Day 13.
+          </p>
+
+          <div class="related-box">
+            <h2>Related Guides &amp; Tools</h2>
+            <div class="grid-2">
+              <article class="card guide-card">
+                <div>
+                  <span class="guide-tag">Guide</span>
+                  <h3><a href="/guides/spaced-repetition-exam-schedule/">Spaced Repetition Schedules for Exams &amp; Certifications</a></h3>
+                </div>
+                <a class="guide-link" href="/guides/spaced-repetition-exam-schedule/">Read guide &rarr;</a>
+              </article>
+              <article class="card guide-card">
+                <div>
+                  <span class="guide-tag">Guide</span>
+                  <h3><a href="/guides/practice-mode-vs-exam-mode/">Practice Mode vs. Exam Simulation</a></h3>
+                </div>
+                <a class="guide-link" href="/guides/practice-mode-vs-exam-mode/">Read guide &rarr;</a>
+              </article>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>ByteBrim</span>
+          </a>
+          <p>Building focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product &amp; Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/tools/">Study Tools</a></li>
+            <li><a href="/guides/">Study Guides</a></li>
+            <li><a href="/about/">About ByteBrim</a></li>
+            <li><a href="/faq/">Frequently Asked Questions</a></li>
+            <li><a href="/contact/">Contact &amp; Support</a></li>
+            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Contact</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="mailto:support@bytebrim.com">support@bytebrim.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ByteBrim. All rights reserved.</span>
+        <span>Support: <a href="mailto:support@bytebrim.com">support@bytebrim.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/tools/spaced-repetition.js"></script>
+</body>
+</html>

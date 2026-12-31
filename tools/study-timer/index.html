@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read-Recall-Break Study Timer (Pomodoro + Active Recall) | ByteBrim</title>
+  <meta name="description" content="A distraction-free browser study timer with a 15-10-5 Read → Active Recall → Break preset, Classic Pomodoro, Deep Study mode, subtle audio chime, and local session log." />
+  <link rel="canonical" href="https://bytebrim.com/tools/study-timer/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Read-Recall-Break Study Timer | ByteBrim Tools" />
+  <meta property="og:description" content="Run structured 15-10-5 Read, Active Recall, and Break cycles right in your browser with automatic session logging." />
+  <meta property="og:url" content="https://bytebrim.com/tools/study-timer/" />
+  <meta property="og:image" content="https://bytebrim.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bytebrim.com/assets/og-image.png" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6666138308764679"
+    crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Read-Recall-Break Study Timer",
+    "url": "https://bytebrim.com/tools/study-timer/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "ByteBrim", "url": "https://bytebrim.com/" },
+    "description": "Free browser study timer supporting Read-Recall-Break (15-10-5), Classic Pomodoro (25-5), and Deep Study (50-10) workflows with local session logging."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>ByteBrim</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/tools/">Tools</a><span>/</span>
+          <span>Study Timer</span>
+        </nav>
+        <h1>Read-Recall-Break Study Timer</h1>
+        <p class="lead">
+          Replace unstructured marathon reading with crisp focus-and-retrieval cycles. Includes a built-in 15–10–5 active recall loop, Classic Pomodoro, Deep Study mode, and a private local session log.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tool-shell">
+          <div class="tabs" role="tablist" aria-label="Timer preset">
+            <button type="button" class="tab-btn" role="tab" data-preset="recall" aria-selected="true">Read &rarr; Recall &rarr; Break (15/10/5)</button>
+            <button type="button" class="tab-btn" role="tab" data-preset="pomodoro" aria-selected="false">Classic Pomodoro (25/5)</button>
+            <button type="button" class="tab-btn" role="tab" data-preset="deep" aria-selected="false">Deep Study (50/10)</button>
+          </div>
+
+          <div class="tool-grid">
+            <div class="form-stack">
+              <div class="timer-face">
+                <div class="timer-phase" id="st-phase-label">Focused Reading</div>
+                <div class="timer-clock" id="st-clock">15:00</div>
+                <div class="field-hint" id="st-preset-name" style="margin-bottom: 1rem;">Read &rarr; Recall &rarr; Break</div>
+                <div class="tool-actions" style="justify-content: center;">
+                  <button type="button" class="btn btn-primary" id="st-start-pause">Start</button>
+                  <button type="button" class="btn btn-secondary" id="st-skip">Skip Phase</button>
+                  <button type="button" class="btn-ghost" id="st-reset">Reset</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="st-task">Current Topic or Task</label>
+                <input id="st-task" type="text" placeholder="e.g. Chapter 4: TCP Congestion Control (pp. 88–102)" />
+              </div>
+
+              <div class="form-row-2" id="st-custom-wrap"></div>
+
+              <div class="checkbox-inline-wrap">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="st-sound" checked />
+                  <span>Play gentle chime when a phase finishes</span>
+                </label>
+              </div>
+              <div class="notice-bar" id="st-notice" role="status" aria-live="polite"></div>
+            </div>
+
+            <div>
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-label">Today's Focus</div>
+                  <div class="stat-value" id="st-stat-today">0 min</div>
+                  <div class="stat-sub">Saved locally</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Blocks Done</div>
+                  <div class="stat-value" id="st-stat-cycles">0</div>
+                  <div class="stat-sub">Completed today</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Current Phase</div>
+                  <div class="stat-value" id="st-stat-phase">1 / 3</div>
+                  <div class="stat-sub">Auto-advances</div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
+                <h2 style="margin: 0; font-size: 1.05rem;">Session Log</h2>
+                <button type="button" class="btn-ghost" id="st-clear-log">Clear Log</button>
+              </div>
+              <div style="max-height: 360px; overflow-y: auto;">
+                <table class="tool-result-table">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Task</th>
+                      <th>Phase</th>
+                      <th>Length</th>
+                    </tr>
+                  </thead>
+                  <tbody id="st-log-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h2>Why the 15–10–5 Read-Recall-Break Cycle Works So Well</h2>
+          <p>
+            A standard 25-minute Pomodoro timer is great for writing essays or coding, because the output is obvious. During exam studying, however, a plain 25-minute block often turns into 25 minutes of uninterrupted passive reading.
+          </p>
+          <p>
+            The <strong>15–10–5 cycle</strong> solves that structurally by splitting every 30-minute block into three intentional phases:
+          </p>
+          <ul>
+            <li><strong>15 minutes — Focused Reading:</strong> Read one small page range without highlighting every line or multitasking.</li>
+            <li><strong>10 minutes — Active Recall Quiz:</strong> Close your notes or PDF immediately and test what you absorbed—through blank-page blurting, practice problems, or a quick self-quiz.</li>
+            <li><strong>5 minutes — Short Break:</strong> Step away from the screen, stretch, or drink water so working memory resets before the next cycle.</li>
+          </ul>
+          <p>
+            Use Classic Pomodoro (25/5) for problem sets and note synthesis, and Deep Study (50/10) when taking full-length timed Exam Mode simulations.
+          </p>
+
+          <div class="related-box">
+            <h2>Related Guides &amp; Tools</h2>
+            <div class="grid-2">
+              <article class="card guide-card">
+                <div>
+                  <span class="guide-tag">Guide</span>
+                  <h3><a href="/guides/active-recall-from-pdfs/">Active Recall from PDFs: Stop Passive Rereading</a></h3>
+                </div>
+                <a class="guide-link" href="/guides/active-recall-from-pdfs/">Read guide &rarr;</a>
+              </article>
+              <article class="card guide-card">
+                <div>
+                  <span class="guide-tag">Tool</span>
+                  <h3><a href="/tools/textbook-reading-planner/">Textbook Reading &amp; Page-Chunk Planner</a></h3>
+                </div>
+                <a class="guide-link" href="/tools/textbook-reading-planner/">Open planner &rarr;</a>
+              </article>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>ByteBrim</span>
+          </a>
+          <p>Building focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product &amp; Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/tools/">Study Tools</a></li>
+            <li><a href="/guides/">Study Guides</a></li>
+            <li><a href="/about/">About ByteBrim</a></li>
+            <li><a href="/faq/">Frequently Asked Questions</a></li>
+            <li><a href="/contact/">Contact &amp; Support</a></li>
+            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Contact</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="mailto:support@bytebrim.com">support@bytebrim.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ByteBrim. All rights reserved.</span>
+        <span>Support: <a href="mailto:support@bytebrim.com">support@bytebrim.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/tools/study-timer.js"></script>
+</body>
+</html>

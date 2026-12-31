@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Textbook Reading &amp; Page-Chunk Planner | ByteBrim Tools</title>
+  <meta name="description" content="Split long textbooks or PDFs into balanced daily page ranges with realistic reading-speed estimates and built-in active recall quiz time." />
+  <link rel="canonical" href="https://bytebrim.com/tools/textbook-reading-planner/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Textbook Reading &amp; Page-Chunk Planner | ByteBrim" />
+  <meta property="og:description" content="Enter a start page, end page, days available, and material density to get a day-by-day study schedule with active recall blocks." />
+  <meta property="og:url" content="https://bytebrim.com/tools/textbook-reading-planner/" />
+  <meta property="og:image" content="https://bytebrim.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bytebrim.com/assets/og-image.png" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6666138308764679"
+    crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Textbook Reading & Page-Chunk Planner",
+    "url": "https://bytebrim.com/tools/textbook-reading-planner/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "ByteBrim", "url": "https://bytebrim.com/" },
+    "description": "Free browser planner that divides textbooks and PDFs into daily page chunks with realistic reading speed and active recall time estimates."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>ByteBrim</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/tools/">Tools</a><span>/</span>
+          <span>Textbook Reading Planner</span>
+        </nav>
+        <h1>Textbook Reading &amp; Page-Chunk Planner</h1>
+        <p class="lead">
+          Turn a long textbook unit or PDF into realistic daily page ranges that balance comprehension reading with dedicated active recall time.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tool-shell">
+          <div class="tool-grid">
+            <div class="form-stack">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="rp-start">Start Page</label>
+                  <input id="rp-start" type="number" min="1" step="1" value="1" />
+                </div>
+                <div class="field">
+                  <label for="rp-end">End Page</label>
+                  <input id="rp-end" type="number" min="1" step="1" value="120" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="rp-days">Days Available</label>
+                  <input id="rp-days" type="number" min="1" max="120" step="1" value="10" />
+                </div>
+                <div class="field">
+                  <label for="rp-recall-pct">Active Recall Share (%)</label>
+                  <input id="rp-recall-pct" type="number" min="0" max="70" step="5" value="35" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="rp-density">Material Density</label>
+                <select id="rp-density">
+                  <option value="light">Light — Narrative, slides, humanities intro (~2.0 min/page)</option>
+                  <option value="standard" selected>Standard — College textbook, business, social science (~3.2 min/page)</option>
+                  <option value="dense">Dense — STEM, medical, law, proofs &amp; equations (~5.0 min/page)</option>
+                </select>
+                <span class="field-hint">Reserving 30–40% of total session time for self-quizzing produces stronger retention than reading alone.</span>
+              </div>
+
+              <div class="tool-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="rp-copy">Copy Plan</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rp-print">Print</button>
+              </div>
+              <div class="notice-bar" id="rp-notice" role="status" aria-live="polite"></div>
+            </div>
+
+            <div>
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-label">Total Pages</div>
+                  <div class="stat-value" id="rp-stat-pages">—</div>
+                  <div class="stat-sub">Inclusive page span</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Pages / Day</div>
+                  <div class="stat-value" id="rp-stat-per-day">—</div>
+                  <div class="stat-sub">Balanced chunk size</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Est. Daily Time</div>
+                  <div class="stat-value" id="rp-stat-time">—</div>
+                  <div class="stat-sub" id="rp-stat-time-sub">—</div>
+                </div>
+              </div>
+
+              <div class="callout" id="rp-warning" hidden style="margin: 0 0 1rem; border-color: #f59e0b; background: #fffbeb;"></div>
+
+              <div style="max-height: 430px; overflow-y: auto;">
+                <table class="tool-result-table">
+                  <thead>
+                    <tr>
+                      <th>Day</th>
+                      <th>Page Range</th>
+                      <th>Reading</th>
+                      <th>Active Recall</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rp-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h2>Why Technical Reading Speed Drops Sharply</h2>
+          <p>
+            Students routinely estimate study time using their pleasure-reading speed (roughly 1 to 1.5 minutes per page). In reality, comprehension-level textbook reading takes two to four times longer because you must decode diagrams, pause on definitions, and follow multi-step reasoning:
+          </p>
+          <ul>
+            <li><strong>Light density (~2.0 min/page):</strong> Lecture slide decks, introductory chapters, or narrative readings with familiar vocabulary.</li>
+            <li><strong>Standard density (~3.2 min/page):</strong> Typical university textbooks in psychology, economics, history, or management.</li>
+            <li><strong>Dense density (~5.0 min/page):</strong> Math proofs, algorithms, biochemistry, legal casebooks, or dense research papers packed with notation.</li>
+          </ul>
+
+          <h2>Why Reserve 30–40% of Your Time for Active Recall?</h2>
+          <p>
+            A common planning mistake is filling 100% of your calendar with reading pages and leaving zero time to verify what you actually absorbed. If you spend 60 minutes reading and 0 minutes testing, you are likely to recognize the topic without being able to answer exam questions on it. Splitting that same hour into <strong>~39 minutes of focused reading and ~21 minutes of closed-book recall</strong> dramatically improves recall while keeping daily workload identical.
+          </p>
+          <p>
+            Once you have your exact daily page ranges above, you can execute each block cleanly using our <a href="/tools/study-timer/">Read-Recall-Break Study Timer</a> or generate a targeted quiz for that specific page range inside <a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">QuizTide</a>.
+          </p>
+
+          <div class="related-box">
+            <h2>Related Guides &amp; Tools</h2>
+            <div class="grid-2">
+              <article class="card guide-card">
+                <div>
+                  <span class="guide-tag">Guide</span>
+                  <h3><a href="/guides/chunking-long-textbooks-for-study/">How to Break Down 100-Page Textbooks</a></h3>
+                </div>
+                <a class="guide-link" href="/guides/chunking-long-textbooks-for-study/">Read guide &rarr;</a>
+              </article>
+              <article class="card guide-card">
+                <div>
+                  <span class="guide-tag">Tool</span>
+                  <h3><a href="/tools/study-timer/">Read-Recall-Break Study Timer</a></h3>
+                </div>
+                <a class="guide-link" href="/tools/study-timer/">Open timer &rarr;</a>
+              </article>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>ByteBrim</span>
+          </a>
+          <p>Building focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product &amp; Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/tools/">Study Tools</a></li>
+            <li><a href="/guides/">Study Guides</a></li>
+            <li><a href="/about/">About ByteBrim</a></li>
+            <li><a href="/faq/">Frequently Asked Questions</a></li>
+            <li><a href="/contact/">Contact &amp; Support</a></li>
+            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Contact</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="mailto:support@bytebrim.com">support@bytebrim.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ByteBrim. All rights reserved.</span>
+        <span>Support: <a href="mailto:support@bytebrim.com">support@bytebrim.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/tools/reading-planner.js"></script>
+</body>
+</html>
