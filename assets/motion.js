@@ -151,9 +151,9 @@
   }
 
   /* =========================
-     5. Interactive Hero QuizTide Workbench
+     5. Interactive Hero Prepbrim Workbench
      ========================= */
-  var workbench = document.getElementById("qt-workbench");
+  var workbench = document.getElementById("prepbrim-workbench");
   if (!workbench) return;
 
   var SAMPLES = [
