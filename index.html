@@ -22,7 +22,11 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/favicon-48x48.png" type="image/png" sizes="48x48" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
-  <link rel="stylesheet" href="/assets/styles.css?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6666138308764679"
     crossorigin="anonymous"></script>
   <script type="application/ld+json">
@@ -57,367 +61,588 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H4.5A2.5 2.5 0 0 1 2 14V6.5Z" />
+            <path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5h5A2.5 2.5 0 0 0 22 14V6.5Z" />
+          </svg>
+        </span>
         <span>ByteBrim</span>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" aria-current="page">Home</a>
-        <a href="/tools/">Tools</a>
-        <a href="/guides/">Guides</a>
-        <a href="/about/">About</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-      </nav>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+      <div class="site-nav-wrap" id="site-nav-wrap">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/tools/">Tools</a>
+          <a href="/guides/">Guides</a>
+          <a href="/about/">About</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <a class="btn btn-accent nav-cta" href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Open QuizTide</a>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">ByteBrim Study Hub</span>
-          <h1>Practical, privacy-first tools and guides for faster learning.</h1>
+        <div class="hero-copy">
+          <h1 data-cut-reveal>Turn study PDFs into practice quizzes, right in your browser</h1>
           <p class="lead">
-            ByteBrim is an independent software studio building lightweight, browser-based study tools that work immediately without accounts. Plan exam schedules, calculate grade targets, read our worked-example study guides, or turn PDFs into interactive quizzes with <strong>QuizTide</strong>.
+            ByteBrim builds lightweight, local-first study tools, worked-example exam guides, and QuizTide—a PDF-to-quiz app designed for active recall without mandatory accounts.
           </p>
           <div class="cta-group">
-            <a class="btn btn-primary" href="/tools/">Explore Free Study Tools &rarr;</a>
-            <a class="btn btn-secondary" href="https://quiztide.bytebrim.com/" target="_blank"
-              rel="noopener noreferrer">Launch QuizTide</a>
+            <a class="btn btn-primary" href="/tools/" data-swap-label="Explore study tools">Explore study tools</a>
+            <a class="btn btn-secondary" href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a>
           </div>
-          <p class="hero-note">Works right in your browser &bull; Privacy-first processing &bull; Built for students,
-            educators, and self-learners</p>
+          <p class="hero-meta">No sign-up &middot; Local PDF.js parsing &middot; 4 free browser tools</p>
         </div>
 
-        <aside class="product-card" aria-label="QuizTide product summary">
-          <span class="product-badge">Featured Product</span>
-          <div class="product-title-row">
-            <img class="product-logo" src="/assets/quiztide-logo-192.png" alt="QuizTide logo" width="44" height="44" />
-            <h2>QuizTide</h2>
+        <aside class="workbench" id="qt-workbench" aria-label="Interactive QuizTide sample workbench">
+          <div class="wb-bar">
+            <div class="wb-file">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+              <span class="wb-file-name" data-wb-file>networking-ch4.pdf</span>
+              <span class="wb-pages" data-wb-range>pp. 88–102</span>
+            </div>
+            <div class="wb-modes" role="group" aria-label="Quiz mode">
+              <button type="button" class="wb-mode-btn" data-wb-mode="practice" aria-pressed="true">Practice</button>
+              <button type="button" class="wb-mode-btn" data-wb-mode="exam" aria-pressed="false">Exam</button>
+            </div>
           </div>
-          <p>
-            A privacy-first PDF to quiz generator built for exam prep. Upload study PDFs, lecture notes, or handouts to
-            generate a tailored quiz from PDF chapters in seconds.
-          </p>
-          <ul class="check-list">
-            <li>Local-first PDF parsing right in your browser (up to 20 MB &amp; 100 pages)</li>
-            <li>Pick your page range, 5–20 questions, difficulty, and question types</li>
-            <li>Practice Mode (instant feedback) &amp; Exam Mode with source page citations</li>
-            <li>Printable PDFs with Answer Keys &amp; shareable score cards</li>
-            <li>No sign-up required — saves up to 25 quizzes in your browser</li>
-          </ul>
-          <a class="btn btn-primary" style="width: 100%;" href="https://quiztide.bytebrim.com/" target="_blank"
-            rel="noopener noreferrer">Open QuizTide Web App</a>
+
+          <div class="wb-body" data-wb-body>
+            <div class="wb-excerpt">
+              <div class="wb-excerpt-head">
+                <span>Source excerpt</span>
+                <span class="wb-cite" data-wb-cite>p. 91</span>
+              </div>
+              <p data-wb-excerpt>In slow start, a TCP sender initializes cwnd to a small value and increases it by 1 MSS for each ACK received, effectively doubling the window every round-trip time until it reaches ssthresh.</p>
+            </div>
+
+            <p class="wb-question-text" data-wb-question>During TCP slow start, how does the congestion window (cwnd) grow before reaching ssthresh?</p>
+
+            <div class="wb-options" data-wb-options>
+              <button type="button" class="wb-option" data-option-index="0">
+                <span class="wb-key">A</span>
+                <span>Linearly by 1 MSS per round-trip time</span>
+              </button>
+              <button type="button" class="wb-option" data-option-index="1">
+                <span class="wb-key">B</span>
+                <span>Exponentially, doubling each round-trip time</span>
+              </button>
+              <button type="button" class="wb-option" data-option-index="2">
+                <span class="wb-key">C</span>
+                <span>Fixed at half of the receiver window</span>
+              </button>
+            </div>
+
+            <div class="wb-exam-submit-row" data-wb-exam-row hidden>
+              <span class="wb-hint">Exam mode hides feedback until you submit</span>
+              <button type="button" class="btn btn-primary btn-sm" data-wb-submit disabled>Submit answer</button>
+            </div>
+
+            <div class="wb-feedback" data-wb-feedback hidden role="status" aria-live="polite">
+              <div class="wb-feedback-head">
+                <span data-wb-feedback-head>Correct</span>
+                <span class="mono" data-wb-feedback-cite>Source: p. 91</span>
+              </div>
+              <div data-wb-feedback-text></div>
+            </div>
+          </div>
+
+          <div class="wb-footer">
+            <div class="wb-stepper">
+              <button type="button" class="wb-step-btn" data-wb-prev aria-label="Previous sample question">Prev</button>
+              <span class="wb-counter" data-wb-counter>01 / 02</span>
+              <button type="button" class="wb-step-btn" data-wb-next aria-label="Next sample question">Next</button>
+            </div>
+            <a class="link-ink link-ink-accent" href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">
+              <span>Try with your PDF</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
         </aside>
       </div>
     </section>
 
     <section class="section section-alt" id="study-tools">
       <div class="container">
-        <div class="section-header">
-          <h2>Free Browser Study Tools</h2>
-          <p>Four fast, local-first calculators and planners built directly on bytebrim.com — no sign-up or server uploads required.</p>
+        <div class="section-head-row" data-reveal>
+          <div class="section-header">
+            <span class="section-kicker">01 &mdash; Browser toolkit</span>
+            <h2>Free study tools that run locally</h2>
+            <p>Four calculators and planners hosted directly on bytebrim.com. State stays in your browser with no sign-up or server uploads.</p>
+          </div>
+          <a class="link-ink" href="/tools/">
+            <span>View all study tools</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
         </div>
 
-        <div class="grid-2">
-          <article class="card guide-card">
+        <div class="tool-catalog">
+          <article class="tool-card" data-reveal>
             <div>
-              <div class="guide-meta">
-                <span class="guide-tag">Planner</span>
-                <span>CSV &amp; .ics Export</span>
+              <div class="tool-card-top">
+                <span class="tool-card-num-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  <span class="folio-num">01</span>
+                </span>
+                <span class="spec-tag">CSV &middot; .ics</span>
               </div>
-              <h3><a href="/tools/spaced-repetition-scheduler/">Spaced Repetition Schedule Generator</a></h3>
-              <p>
-                Enter your exam date and chapter list to build a staggered review calendar with browser-saved checkboxes and one-click calendar export.
-              </p>
+              <h3><a href="/tools/spaced-repetition-scheduler/">Spaced repetition schedule generator</a></h3>
+              <p>Enter your exam date and chapter list to build a staggered review calendar with saved checkboxes and one-click calendar export.</p>
             </div>
-            <a class="guide-link" href="/tools/spaced-repetition-scheduler/">Open scheduler &rarr;</a>
+            <a class="guide-link" href="/tools/spaced-repetition-scheduler/">
+              <span>Open scheduler</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
           </article>
 
-          <article class="card guide-card">
+          <article class="tool-card" data-reveal>
             <div>
-              <div class="guide-meta">
-                <span class="guide-tag">Calculator</span>
-                <span>Weighted &amp; Target</span>
+              <div class="tool-card-top">
+                <span class="tool-card-num-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="2" />
+                    <line x1="8" y1="6" x2="16" y2="6" />
+                    <line x1="8" y1="11" x2="10" y2="11" />
+                    <line x1="14" y1="11" x2="16" y2="11" />
+                    <line x1="8" y1="16" x2="16" y2="16" />
+                  </svg>
+                  <span class="folio-num">02</span>
+                </span>
+                <span class="spec-tag">Weighted &middot; Target</span>
               </div>
-              <h3><a href="/tools/final-grade-calculator/">Final Exam &amp; Weighted Grade Calculator</a></h3>
-              <p>
-                Calculate the exact final exam score needed for any letter grade or compute your current weighted course average dynamically.
-              </p>
+              <h3><a href="/tools/final-grade-calculator/">Final exam and weighted grade calculator</a></h3>
+              <p>Calculate the exact final exam score needed for any letter grade or compute your current weighted course average dynamically.</p>
             </div>
-            <a class="guide-link" href="/tools/final-grade-calculator/">Open calculator &rarr;</a>
+            <a class="guide-link" href="/tools/final-grade-calculator/">
+              <span>Open calculator</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
           </article>
 
-          <article class="card guide-card">
+          <article class="tool-card" data-reveal>
             <div>
-              <div class="guide-meta">
-                <span class="guide-tag">Reading</span>
-                <span>Page Chunking</span>
+              <div class="tool-card-top">
+                <span class="tool-card-num-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H9a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H4.5A2.5 2.5 0 0 1 2 15V5.5Z" />
+                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H15a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5h5A2.5 2.5 0 0 0 22 15V5.5Z" />
+                  </svg>
+                  <span class="folio-num">03</span>
+                </span>
+                <span class="spec-tag">Page chunking</span>
               </div>
-              <h3><a href="/tools/textbook-reading-planner/">Textbook Reading &amp; Page-Chunk Planner</a></h3>
-              <p>
-                Divide long textbooks or PDFs into realistic daily page ranges with reading-speed estimates and dedicated active recall time.
-              </p>
+              <h3><a href="/tools/textbook-reading-planner/">Textbook reading and page-chunk planner</a></h3>
+              <p>Divide long textbooks or PDFs into daily page ranges with reading-speed estimates and dedicated active recall time.</p>
             </div>
-            <a class="guide-link" href="/tools/textbook-reading-planner/">Open planner &rarr;</a>
+            <a class="guide-link" href="/tools/textbook-reading-planner/">
+              <span>Open planner</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
           </article>
 
-          <article class="card guide-card">
+          <article class="tool-card" data-reveal>
             <div>
-              <div class="guide-meta">
-                <span class="guide-tag">Focus Timer</span>
-                <span>Local Log</span>
+              <div class="tool-card-top">
+                <span class="tool-card-num-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="13" r="8" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="13" x2="15" y2="15" />
+                    <line x1="9" y1="2" x2="15" y2="2" />
+                  </svg>
+                  <span class="folio-num">04</span>
+                </span>
+                <span class="spec-tag">15 / 10 / 5 min</span>
               </div>
-              <h3><a href="/tools/study-timer/">Read-Recall-Break Study Timer</a></h3>
-              <p>
-                Run structured 15–10–5 active recall cycles, Classic Pomodoro, or Deep Study blocks with a gentle chime and automatic session log.
-              </p>
+              <h3><a href="/tools/study-timer/">Read-recall-break study timer</a></h3>
+              <p>Run structured 15–10–5 active recall cycles, Classic Pomodoro, or Deep Study blocks with a gentle chime and automatic session log.</p>
             </div>
-            <a class="guide-link" href="/tools/study-timer/">Open timer &rarr;</a>
+            <a class="guide-link" href="/tools/study-timer/">
+              <span>Open timer</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
           </article>
         </div>
-
-        <p style="margin-top: 1.5rem;">
-          <a class="btn btn-secondary" href="/tools/">View All Study Tools &rarr;</a>
-        </p>
       </div>
     </section>
 
     <section class="section" id="about-quiztide">
-      <div class="container">
-        <div class="section-header">
+      <div class="container about-split">
+        <div class="about-copy" data-reveal>
+          <span class="section-kicker">02 &mdash; Flagship app</span>
           <h2>What is QuizTide?</h2>
           <p>
-            Reading through long PDFs and slide decks passively makes it hard to know what you actually remember.
-            QuizTide is a free PDF to quiz tool that helps you shift from passive reading to active recall—turning your
-            own study files into a structured practice quiz from PDF pages in seconds.
+            Reading long PDFs and slide decks passively makes it hard to tell what you actually remember. QuizTide shifts each session from rereading to active recall—turning your own study chapters into structured practice quizzes in seconds.
           </p>
+
+          <ul class="principle-list">
+            <li>
+              <span class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                </svg>
+              </span>
+              <div>
+                <h3>Local-first PDF parsing</h3>
+                <p>PDF.js extracts text directly on your device so raw study files stay in your browser rather than sitting in a remote database.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="21" x2="4" y2="14" />
+                  <line x1="4" y1="10" x2="4" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12" y2="3" />
+                  <line x1="20" y1="21" x2="20" y2="16" />
+                  <line x1="20" y1="12" x2="20" y2="3" />
+                  <line x1="2" y1="14" x2="6" y2="14" />
+                  <line x1="10" y1="8" x2="14" y2="8" />
+                  <line x1="18" y1="16" x2="22" y2="16" />
+                </svg>
+              </span>
+              <div>
+                <h3>Configurable question sets</h3>
+                <p>Select an exact page range, question count, difficulty tier, and question format mix to match each chapter or exam domain.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+              </span>
+              <div>
+                <h3>Source page citations</h3>
+                <p>Every explanation points back to the exact PDF page so you can audit missed concepts quickly instead of hunting through notes.</p>
+              </div>
+            </li>
+          </ul>
         </div>
 
-        <figure class="product-preview">
-          <a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer" aria-label="Open QuizTide web app">
-            <img src="/assets/quiztide-preview.png" alt="QuizTide — Turn Any PDF into an Interactive Quiz with Practice &amp; Exam modes, printable PDFs with Answer Keys, and shareable score cards" loading="lazy" />
-          </a>
-        </figure>
+        <aside class="spec-sheet" data-reveal aria-label="QuizTide specification sheet">
+          <div class="spec-sheet-head">
+            <div class="spec-brand">
+              <span class="spec-brand-mark" aria-hidden="true">QT</span>
+              <div>
+                <strong>QuizTide</strong>
+                <span>quiztide.bytebrim.com</span>
+              </div>
+            </div>
+            <span class="spec-tag">Web app &middot; Free</span>
+          </div>
 
-        <div class="grid-3">
-          <article class="card">
-            <h3>Built for Active Recall</h3>
-            <p>
-              Instead of re-reading pages of notes, QuizTide extracts key concepts from your material and turns them
-              into focused questions that strengthen memory retention.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Customizable Questionnaires</h3>
-            <p>
-              Tailor each session to your study goals—choose how many questions to generate, adjust quiz settings, and
-              focus on the sections that matter most.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Privacy-Focused Design</h3>
-            <p>
-              Your study materials are processed solely to generate your quiz, and your session preferences stay in your
-              browser rather than being sold to third parties.
-            </p>
-          </article>
-        </div>
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th scope="row">Supported input</th>
+                <td>1 digital .pdf (selectable text)</td>
+              </tr>
+              <tr>
+                <th scope="row">File &amp; page limits</th>
+                <td>20 MB &middot; 100 pp &middot; 180k chars</td>
+              </tr>
+              <tr>
+                <th scope="row">Question counts</th>
+                <td>5, 10, 15, or 20 per quiz</td>
+              </tr>
+              <tr>
+                <th scope="row">Difficulty levels</th>
+                <td>Easy &middot; Medium &middot; Hard</td>
+              </tr>
+              <tr>
+                <th scope="row">Question types</th>
+                <td>MCQ &middot; Multi-select &middot; True / False</td>
+              </tr>
+              <tr>
+                <th scope="row">Local browser library</th>
+                <td>25 quizzes &middot; 50 attempts</td>
+              </tr>
+              <tr>
+                <th scope="row">Exports</th>
+                <td>Printable PDF + answer key</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="spec-mode-grid">
+            <div class="spec-mode-col">
+              <h4>Practice mode</h4>
+              <p>Instant feedback after each question with an explanation and source page reference.</p>
+            </div>
+            <div class="spec-mode-col">
+              <h4>Exam mode</h4>
+              <p>Answer the full set without hints, then review your score breakdown and citations.</p>
+            </div>
+          </div>
+
+          <div class="spec-sheet-foot">
+            <span>No account required to start</span>
+            <a class="link-ink link-ink-accent" href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">
+              <span>Open QuizTide</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section class="section section-alt" id="how-it-works">
       <div class="container">
-        <div class="section-header">
-          <h2>How QuizTide Works</h2>
-          <p>Go from raw study material to an interactive practice test in three simple steps.</p>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">03 &mdash; Workflow</span>
+          <h2>How QuizTide works</h2>
+          <p>Go from a chapter PDF to a graded practice test in three steps.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="card">
-            <span class="step-num">1</span>
-            <h3>Select Your PDF &amp; Pages</h3>
-            <p>
-              Load any digital PDF (up to 20 MB and 100 pages) in QuizTide and choose a Start Page to End Page range to
-              focus on a specific chapter.
-            </p>
-          </article>
-          <article class="card">
-            <span class="step-num">2</span>
-            <h3>Configure Your Quiz</h3>
-            <p>
-              Choose 5, 10, 15, or 20 questions, set Easy, Medium, or Hard difficulty, mix question types, and pick
-              Practice Mode or Exam Mode.
-            </p>
-          </article>
-          <article class="card">
-            <span class="step-num">3</span>
-            <h3>Practice &amp; Review</h3>
-            <p>
-              Answer questions interactively with explanations and exact PDF source page references, with your library
-              saved locally in your browser.
-            </p>
-          </article>
+        <div class="step-rail" data-reveal>
+          <div class="step-item">
+            <span class="folio-num">01</span>
+            <h3>Select your PDF and page range</h3>
+            <p>Load any digital PDF up to 20 MB and 100 pages, then set Start Page and End Page to isolate one chapter or lecture.</p>
+          </div>
+          <div class="step-item">
+            <span class="folio-num">02</span>
+            <h3>Configure your quiz</h3>
+            <p>Pick 5, 10, 15, or 20 questions, set Easy, Medium, or Hard difficulty, mix question types, and choose Practice or Exam mode.</p>
+          </div>
+          <div class="step-item">
+            <span class="folio-num">03</span>
+            <h3>Practice and review citations</h3>
+            <p>Answer interactively with explanations and exact PDF page references, with your quiz history saved locally in localStorage.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="features">
       <div class="container">
-        <div class="section-header">
-          <h2>Key Features &amp; Quiz Configuration</h2>
-          <p>Everything you need to turn static study documents into effective self-assessments.</p>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">04 &mdash; Capabilities</span>
+          <h2>Built around how exam prep works</h2>
+          <p>Practical controls that keep practice aligned with your syllabus and schedule.</p>
         </div>
 
-        <div class="grid-2">
-          <article class="card">
-            <h3>Flexible Question Generation</h3>
-            <p>
-              Generate quick warm-up sets or longer exam-style questionnaires depending on your document length and
-              study schedule.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Document-Grounded Accuracy</h3>
-            <p>
-              Questions are derived from the text inside your uploaded files so your practice stays aligned with your
-              exact syllabus or textbook.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Browser-First Experience</h3>
-            <p>
-              No heavy software downloads required. Launch QuizTide directly on desktop or mobile and keep your quiz
-              state convenient in your browser.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Ideal for Students &amp; Educators</h3>
-            <p>
-              Whether you are preparing for university exams, certifications, or drafting classroom review questions,
-              QuizTide saves hours of manual prep.
-            </p>
-          </article>
+        <div class="feature-matrix" data-reveal>
+          <div class="feature-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <div>
+              <h3>Flexible question lengths</h3>
+              <p>Run quick 5-question warm-ups after reading or 20-question chapter reviews before a midterm or certification exam.</p>
+            </div>
+          </div>
+
+          <div class="feature-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            <div>
+              <h3>Document-grounded questions</h3>
+              <p>Questions are generated from the text inside your selected pages so review stays tied to your actual course material.</p>
+            </div>
+          </div>
+
+          <div class="feature-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="14" rx="2" />
+              <line x1="8" y1="20" x2="16" y2="20" />
+              <line x1="12" y1="18" x2="12" y2="20" />
+            </svg>
+            <div>
+              <h3>Browser-first access</h3>
+              <p>No desktop installer or mobile app download required. Open on a laptop or phone and keep recent quizzes stored locally.</p>
+            </div>
+          </div>
+
+          <div class="feature-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <div>
+              <h3>Printable sheets and answer keys</h3>
+              <p>Export formatted quizzes with answer keys for closed-laptop study, tutoring sessions, or classroom review handouts.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="study-guides">
+    <section class="section section-alt" id="study-guides">
       <div class="container">
-        <div class="section-header">
-          <h2>Evidence-Based Study Guides</h2>
-          <p>Practical workflows on active recall, spaced repetition, and exam simulation to help you get more out of every study session.</p>
+        <div class="section-head-row" data-reveal>
+          <div class="section-header">
+            <span class="section-kicker">05 &mdash; Reading room</span>
+            <h2>Evidence-based study guides</h2>
+            <p>Worked examples covering active recall, spaced repetition, OCR for scanned PDFs, and exam simulation.</p>
+          </div>
+          <a class="link-ink" href="/guides/">
+            <span>Explore all 10 guides</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
         </div>
 
-        <div class="grid-3">
-          <article class="card guide-card">
+        <div class="guides-asymmetric">
+          <article class="guide-feature" data-reveal>
             <div>
               <div class="guide-meta">
                 <span class="guide-tag">Certifications</span>
                 <span>8 min read</span>
+                <span>Dec 31, 2026</span>
               </div>
-              <h3><a href="/guides/certification-exam-prep-from-official-pdfs/">Technical Certification Prep from Official PDFs</a></h3>
-              <p>
-                Allocate study hours using official exam blueprint weights, tackle multi-select traps, and verify readiness before booking.
-              </p>
+              <h3><a href="/guides/certification-exam-prep-from-official-pdfs/">Technical certification prep from official documentation PDFs</a></h3>
+              <p>Allocate study hours using official exam blueprint domain weights, tackle multi-select traps, pair whitepapers with short labs, and verify readiness before booking an exam date.</p>
             </div>
-            <a class="guide-link" href="/guides/certification-exam-prep-from-official-pdfs/">Read guide &rarr;</a>
+            <a class="guide-link" href="/guides/certification-exam-prep-from-official-pdfs/">
+              <span>Read guide</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
           </article>
 
-          <article class="card guide-card">
-            <div>
-              <div class="guide-meta">
-                <span class="guide-tag">Note-Taking</span>
-                <span>7 min read</span>
+          <div class="guides-stack">
+            <article class="card guide-card" data-reveal>
+              <div>
+                <div class="guide-meta">
+                  <span class="guide-tag">Note-taking</span>
+                  <span>7 min read</span>
+                </div>
+                <h3><a href="/guides/cornell-notes-vs-active-recall-worked-example/">Cornell notes vs. self-quizzing (worked example)</a></h3>
+                <p>See one networking passage converted side-by-side into passive highlights, Cornell cues, and applied test questions.</p>
               </div>
-              <h3><a href="/guides/cornell-notes-vs-active-recall-worked-example/">Cornell Notes vs. Self-Quizzing (Worked Example)</a></h3>
-              <p>
-                See one real networking passage converted side-by-side into passive highlights, Cornell cues, and applied test questions.
-              </p>
-            </div>
-            <a class="guide-link" href="/guides/cornell-notes-vs-active-recall-worked-example/">Read guide &rarr;</a>
-          </article>
+              <a class="guide-link" href="/guides/cornell-notes-vs-active-recall-worked-example/">
+                <span>Read guide</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </article>
 
-          <article class="card guide-card">
-            <div>
-              <div class="guide-meta">
-                <span class="guide-tag">PDF Workflow</span>
-                <span>8 min read</span>
+            <article class="card guide-card" data-reveal>
+              <div>
+                <div class="guide-meta">
+                  <span class="guide-tag">PDF workflow</span>
+                  <span>8 min read</span>
+                </div>
+                <h3><a href="/guides/how-to-ocr-scanned-pdfs-for-studying/">How to OCR scanned image PDFs for studying</a></h3>
+                <p>Detect image-only or broken-font scans and compare four free OCR tools: Live Text, Google Drive, OneNote, and OCRmyPDF.</p>
               </div>
-              <h3><a href="/guides/how-to-ocr-scanned-pdfs-for-studying/">How to OCR Scanned Image PDFs for Studying</a></h3>
-              <p>
-                Detect image-only or broken-font scans and compare four free OCR tools including Live Text, Google Drive, OneNote, and OCRmyPDF.
-              </p>
-            </div>
-            <a class="guide-link" href="/guides/how-to-ocr-scanned-pdfs-for-studying/">Read guide &rarr;</a>
-          </article>
+              <a class="guide-link" href="/guides/how-to-ocr-scanned-pdfs-for-studying/">
+                <span>Read guide</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </article>
+          </div>
         </div>
-
-        <p style="margin-top: 1.5rem;">
-          <a class="btn btn-secondary" href="/guides/">Explore All 10 Study Guides &rarr;</a>
-        </p>
       </div>
     </section>
 
-    <section class="section section-alt" id="faq-preview">
-      <div class="container">
-        <div class="section-header">
-          <h2>Common Questions</h2>
-          <p>Quick answers about file uploads, question limits, and how QuizTide protects your privacy.</p>
+    <section class="section" id="faq-preview">
+      <div class="container faq-split">
+        <div class="faq-intro" data-reveal>
+          <span class="section-kicker">06 &mdash; Questions</span>
+          <h2>Common questions</h2>
+          <p>Direct answers on PDF processing, file limits, and quiz modes.</p>
+          <a class="link-ink" href="/faq/">
+            <span>Read all FAQs</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item">
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
             <summary>What happens to my uploaded PDF and is my data private?</summary>
             <div class="faq-answer">
-              <p>
-                Your raw PDF never leaves your browser—parsing and text extraction happen locally on your device via
-                PDF.js. Only the extracted text from your selected page range is sent over HTTPS to generate questions,
-                and your quizzes (up to 25) and attempts (up to 50) stay in your browser's <code>localStorage</code>.
-                Read our <a href="/privacy/">Privacy Policy</a> for details.
-              </p>
+              <p>Your raw PDF stays in your browser—parsing and text extraction happen locally on your device via PDF.js. Only the extracted text from your selected page range is sent over HTTPS to generate questions, and your quizzes (up to 25) and attempts (up to 50) stay in your browser's <code>localStorage</code>. Read our <a href="/privacy/">Privacy Policy</a> for details.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>What file types, file sizes, and page limits are supported?</summary>
             <div class="faq-answer">
-              <p>
-                QuizTide processes 1 digital PDF (<code>.pdf</code> with selectable text) per quiz session, up to
-                <strong>20 MB</strong> and <strong>100 pages</strong>, with a Start Page to End Page selector and a
-                180,000-character text cap per quiz.
-              </p>
+              <p>QuizTide processes 1 digital PDF (<code>.pdf</code> with selectable text) per quiz session, up to <strong>20 MB</strong> and <strong>100 pages</strong>, with a Start Page to End Page selector and a 180,000-character text cap per quiz.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>How many questions and quiz modes can I configure?</summary>
             <div class="faq-answer">
-              <p>
-                Choose <strong>5, 10, 15, or 20 questions</strong>, set <strong>Easy, Medium, or Hard</strong>
-                difficulty, mix Multiple Choice, Multi-Select, and True/False questions, and study in <strong>Practice
-                  Mode</strong> or <strong>Exam Mode</strong>.
-              </p>
+              <p>Choose <strong>5, 10, 15, or 20 questions</strong>, set <strong>Easy, Medium, or Hard</strong> difficulty, mix Multiple Choice, Multi-Select, and True/False questions, and study in <strong>Practice Mode</strong> or <strong>Exam Mode</strong>.</p>
             </div>
           </details>
         </div>
-
-        <p style="margin-top: 1.4rem;">
-          <a class="btn btn-secondary" href="/faq/">Read All FAQs &rarr;</a>
-        </p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
-        <div class="cta-banner">
+        <div class="cta-banner" data-reveal>
           <div>
             <h2>Start planning your next study session</h2>
-            <p>Use our free browser tools and worked-example study guides, or generate a practice quiz directly from your PDFs with QuizTide.</p>
+            <p>Use the free browser tools and worked-example guides on bytebrim.com, or build a practice quiz from your own PDF in QuizTide.</p>
           </div>
           <div class="cta-group">
-            <a class="btn btn-primary" href="/tools/">Open Study Tools &rarr;</a>
-            <a class="btn btn-secondary" href="/guides/">Browse Guides</a>
+            <a class="btn btn-primary" href="/tools/" data-swap-label="Open study tools">Open study tools</a>
+            <a class="btn btn-secondary" href="/guides/">Browse guides</a>
           </div>
         </div>
       </div>
@@ -429,30 +654,32 @@
       <div class="footer-grid">
         <div class="footer-col">
           <a class="brand" href="/">
-            <span class="brand-mark" aria-hidden="true">B</span>
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H4.5A2.5 2.5 0 0 1 2 14V6.5Z" />
+                <path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5h5A2.5 2.5 0 0 0 22 14V6.5Z" />
+              </svg>
+            </span>
             <span>ByteBrim</span>
           </a>
-          <p>
-            Building focused, privacy-conscious web tools for students, learners, and everyday productivity.
-          </p>
+          <p>Focused, privacy-conscious web tools for students, learners, and everyday productivity.</p>
         </div>
         <div class="footer-col">
-          <h3>Product &amp; Resources</h3>
+          <h3>Product and resources</h3>
           <ul class="footer-links">
-            <li><a href="/tools/">Study Tools</a></li>
-            <li><a href="/guides/">Study Guides</a></li>
+            <li><a href="/tools/">Study tools</a></li>
+            <li><a href="/guides/">Study guides</a></li>
             <li><a href="/about/">About ByteBrim</a></li>
-            <li><a href="/faq/">Frequently Asked Questions</a></li>
-            <li><a href="/contact/">Contact &amp; Support</a></li>
-            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a>
-            </li>
+            <li><a href="/faq/">Frequently asked questions</a></li>
+            <li><a href="/contact/">Contact and support</a></li>
+            <li><a href="https://quiztide.bytebrim.com/" target="_blank" rel="noopener noreferrer">Launch QuizTide</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Legal &amp; Contact</h3>
+          <h3>Legal and contact</h3>
           <ul class="footer-links">
-            <li><a href="/privacy/">Privacy Policy</a></li>
-            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of service</a></li>
             <li><a href="mailto:support@bytebrim.com">support@bytebrim.com</a></li>
           </ul>
         </div>
@@ -463,6 +690,7 @@
       </div>
     </div>
   </footer>
+  <script src="/assets/motion.js" defer></script>
 </body>
 
 </html>
